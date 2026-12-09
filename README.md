@@ -13,7 +13,8 @@ It runs on your machine: macOS on Apple Silicon, with ffmpeg and uv.
 `overview.png` from one run on the first 160 s of *Duck and Cover* (1951, public domain). On 12 real files with
 sound its loudness readings equalled ffmpeg run on the original file, and in a narrated reel (text-to-speech
 narration) 309 of 319 words matched, 93.5% of those starting within 0.10 s of the reference timing. Finding sound
-effects is the weak part (see Results).
+effects is still the weak part: on music with no effects it lists 20 to 59 false events per minute (see the
+effect benchmark under Results).
 
 ## Install
 
@@ -60,8 +61,8 @@ The matching part of `REPORT.md` (the whole file is [docs/REPORT.md](docs/REPORT
 Silent stretches (whole mix under -60 dBFS for 0.5 s or more, ffmpeg silencedetect): 0.
 ```
 
-The report finds no silent stretch (0 in the line above) and lists 35 clear and 24 audible effect
-candidates, 80 detections in all (the numbers in row 2 of the picture). Read the report's own warning:
+The report finds no silent stretch (0 in the line above) and lists 32 clear and 16 audible effect
+candidates, 71 detections in all (the numbers in row 2 of the picture). Read the report's own warning:
 no clean music track was given and the music does not repeat inside the clip, so many of those are
 the song and music leftovers. That is the honest output for a file with no clean music track.
 
@@ -72,10 +73,10 @@ One page of `strips/` (60 to 90 s) from the same 160 s with eight kinds of synth
 voice level; the injected file is transcribed again). In
 each pair the top row is the mix and the lower row is the mix with the music removed; green lines are
 the detector's events, cyan words are the transcript. Three of the test effects fall on this page. The
-sparkle at 65.0 s (bright dots above the speech) was detected as event 56 at 65.02 s, but the clean
+sparkle at 65.0 s (bright dots above the speech) was detected as event 51 at 65.02 s, but the clean
 run already had an event there, so it is not counted as a hit. The riser at 75 s is the thin rising
-line from 75.0 to 76.5 s; the nearest event, 61 at 74.71 s, also has a clean-run event there, so
-it is not counted either. The ding at 85.0 s (the flat lines at the top) was found as event 66 at
+line from 75.0 to 76.5 s; the nearest event, 56 at 74.71 s, also has a clean-run event there, so
+it is not counted either. The ding at 85.0 s (the flat lines at the top) was found as event 61 at
 84.94 s and its top label was "ding". Over the whole 160 s, 3 of the 16 test effects counted as true
 hits against the clean run (the ding at 85 s, a sparkle at 105 s and a thud at 145 s), and 9 had some event
 near them. The clean run's report is [docs/REPORT.md](docs/REPORT.md) and the injection score is
@@ -102,9 +103,11 @@ Three questions asked of real files, with what each answer rests on.
 **3. "Are there any sound effects in this reel, and where?"** (the 98 s reel, which has none: its mix
 equals voice plus music to -125 dB)
 - Without: no way to tell.
-- With, default mode: 81 "candidate effects", every one marked "music leak possible" and none in the
-  trusted class. Read correctly that means "nothing it can vouch for", but the list is noise. With the
-  clean music track given as `--music-bed`: 8 candidates, 3 of them in the trusted class (false alarms).
+- With, default mode: a list of candidates, each marked "music leak possible". On music with no effects
+  the effect benchmark below still gets 20 to 59 of them per minute, so read the list as places to look,
+  not as effects. (The count for this reel was measured before the NMF gate and the reel is private, so
+  it is not repeated here.) With the clean music track given as `--music-bed`: 8 candidates, 3 of them
+  in the trusted class (false alarms).
   With 16 test effects added at 10 dB under the voice it found 5 (both dings, both sparkles, a riser)
   and no whoosh.
 
@@ -137,14 +140,50 @@ earlier tests on third-party reels, in [references/validation.md](references/val
 | Word start times | the reel's build timings, 319 words | 309 of 319 matched; median error 0.01 s; 93.5% of those within 0.10 s; 99% within 0.25 s |
 | Music under the voice | the reels' true voice and music stems | 10.1 vs 9.2 dB, and 11.8 vs 11.2 dB |
 | Words invented over music | the same transcripts, without and with the voice-stem check | film's instrumental intro 76 kept, now 10; instrumental cue 389, now 0; real speech and singing 1,850 kept, still 1,850; a song with vocals 174 words, 168 kept, now 96 (the 72 dropped words were not checked against the lyrics, so some may be sung words) |
-| False effect alarms on reels with no effects | mix = voice + music | default: 81 and 76, none trusted; with the music bed: 8, 3 trusted |
-| Effects found, 16 test effects at -10 / -20 dB under the voice | `scripts/inject_test.py` | with the music bed 5 and 3; default 6 and 1; whooshes 0 of 8 |
-| Speed, Apple M5, models cached | | 98.5 s reel: 64 s (wav), 83 s (mp4); 5.4 min film: 156 s |
+| False effect alarms on a reel with no effects | mix = voice + music | with the music bed: 8, 3 trusted (default mode: see the effect benchmark below) |
+| Effects found, 16 test effects at -10 / -20 dB under the voice | `scripts/inject_test.py` | with the music bed 5 and 3; no whoosh in 4 placements |
 
 Loudness and silence come from ffmpeg itself, so the match mostly proves the decoding and reading are
 right. Two bugs there were found by this test: a mono file read 3.0 dB low on its true peak and every
 dBFS level, and digital silence was dropped from the loudness series. The word reference is Whisper run
 on the clean voice track, corrected onto the true onsets, not hand marking.
+
+### Effect benchmark
+
+`scripts/sfx_bench.py` adds the eight test effects of `inject_test.py` at known onsets, 10 dB under each
+bed's loud level (90th percentile of its 46 ms RMS), and also scores the same beds with no effects, where
+every event is a false alarm. An effect is found when an event starts within 150 ms of it. Precision is
+the events that start on an effect over those plus the false alarms (later ticks of a clock-tick effect
+count as neither). The beds: two kinds of synthetic music made by the
+script (30 s each, run on their true stems), the first 160 s of *Duck and Cover*, the first 60 s of
+Chopin's Fantaisie-Impromptu and 60 s of Beethoven's Egmont Overture (Musopen recordings, CC0, Internet
+Archive; the script downloads them and checks the md5). The real mixes go through HTDemucs and Whisper as
+in a normal run. Before is the detector without the NMF gate, after is with it. Numbers from
+[references/sfx-bench-before.json](references/sfx-bench-before.json) and
+[references/sfx-bench-after.json](references/sfx-bench-after.json).
+
+| Mix | Used to tune the gate | Effects found, before / after | Precision, before / after | False alarms per min, before / after |
+|---|---|---|---|---|
+| synthetic pop + effects | yes | 4 / 4 of 8 | 0.10 / 0.14 | 74 / 50 |
+| synthetic pop, no effects | yes | | | 100 / 50 |
+| synthetic arpeggios + effects | seen once | 5 / 5 of 8 | 0.14 / 0.26 | 60 / 28 |
+| synthetic arpeggios, no effects | seen once | | | 68 / 20 |
+| film + effects | yes | 9 / 9 of 16 | 0.11 / 0.12 | 27.4 / 25.5 |
+| Chopin + effects | yes | 7 / 7 of 16 | 0.23 / 0.25 | 24 / 21 |
+| Chopin, no effects | yes | | | 36 / 28 |
+| Egmont + effects | no | 5 / 5 of 16 | 0.15 / 0.15 | 35 / 35 |
+| Egmont, no effects | no | | | 59 / 59 |
+
+The gate lost no found effect on any mix. False alarms on music with no effects fell by half on synthetic
+pop, by 71% on synthetic arpeggios and by 22% on Chopin, and not at all on Egmont, the one mix kept out of
+tuning (only its before and after scores were run). So effects stay the weakest part: 20 to 59 false alarms per minute on music
+alone, and 5 to 9 of 16 test effects found on the real clips. The arpeggio mix was scored once while
+tuning (a stricter gate, -14 dB, kept only 1 of its 5 hits, which is why the gate is -16 dB), so it is not
+a clean hold-out. On the film, false alarms include the film's own sounds and breaths found between
+words, so its precision is a lower bound. The test effects are synthetic, so recall here is a best case.
+To rerun: `scripts/pyenv sfx_bench.py --json out.json`. The first run took 305 s on an Apple M5 (measured
+before the gate was added), most of it downloads, separation and transcription, which are then cached in
+`sfx-bench-work/`.
 
 ## How it works
 
@@ -154,7 +193,9 @@ on the clean voice track, corrected onto the true onsets, not hand marking.
 2. **Measure.** ffmpeg's `ebur128` filter gives loudness for every track every 100 ms, `silencedetect`
    gives the silent stretches, pYIN gives pitch. The music is explained away by a clean music bed if you
    have one (fitted in 1 s windows), else by the loop's own repeats, else by repetition; what is left is
-   the effect track, and events are where it rises 9 dB over its own floor.
+   the effect track, and events are where it rises 9 dB over its own floor. Without a bed, an event is
+   then dropped if a 40-part NMF of the non-voice stem explains it (the music's own notes and hits in a
+   new combination).
 3. **Draw and report.** Every event gets a level against the voice, a spectrogram, two model labels
    (CLAP, AST) and a verdict. `REPORT.md` puts the verdict first and says how far to trust each part.
 
@@ -164,9 +205,11 @@ how it scored is in [references/validation.md](references/validation.md).
 ## Limits
 
 - **macOS on Apple Silicon only.** Whisper runs on MLX. Not tested anywhere else.
-- **Sound effects are the weak part.** Whooshes and pops are filed under voice by the separator and
-  are rarely found (no whoosh in 8 test placements). Without a clean music track, music that changes
-  between passes of a loop is reported as effects. "No effects found" is not proof; look at `strips/`.
+- **Sound effects are still the weakest part.** Without a clean music track it lists 20 to 59 false
+  events per minute on music with no effects, and finds 5 to 9 of 16 test effects placed 10 dB under the
+  bed's loud level (effect benchmark). The NMF gate changed nothing on the orchestral clip. Whooshes and
+  pops are filed under voice by the separator and are rarely found. "No effects found" is not proof;
+  look at `strips/`.
 - **Labels are guesses.** CLAP named the test dings "ding" (and clock ticks "clock tick" in earlier
   tests) and little else reliably; "cash register" and "glitch" turned up on music leftovers and on
   real test effects alike. The spectrogram is the evidence.
@@ -209,14 +252,17 @@ entirely by giving your own stems (`--voice-stem` and `--music-stem`, or `--stem
 
 ```bash
 git clone https://github.com/real-adi1806/hear-audio && cd hear-audio
-uv run --no-project --python 3.12 --with pytest --with numpy==2.5.5 --with soundfile==0.14.0 python -m pytest tests -m "not models"
+uv run --no-project --python 3.12 --with pytest --with numpy==2.5.5 --with soundfile==0.14.0 \
+  --with scipy==1.18.1 --with librosa==1.0.1 python -m pytest tests -m "not models"
 ```
 
 Needs uv and ffmpeg. On macOS this runs the launcher tests too (they use `scripts/hear`, so the pinned
 environment is built the first time). Drop `-m "not models"` for the end-to-end run with the real models,
 which needs the cached models and macOS `say`. On Linux the launcher and model tests skip themselves, and
-the GitHub Actions workflow runs only what is left: loudness and silence maths against ffmpeg, and the
-SKILL.md rules. There is no linter configured.
+the GitHub Actions workflow runs what is left: loudness and silence maths against ffmpeg, the SKILL.md
+rules, and the effect benchmark on its four synthetic mixes (`tests/test_sfx_bench.py`, about 30 s). The
+five real mixes of the benchmark need the models and downloads, so CI does not run them; run
+`scripts/pyenv sfx_bench.py --json out.json` for those. There is no linter configured.
 
 ## Licence
 
@@ -232,3 +278,8 @@ included in this repo. To repeat the run: download `DuckandC1951.mp4` from that 
 with `ffmpeg -t 160 -i DuckandC1951.mp4 -c:v libx264 -crf 28 -c:a aac clip.mp4`, then
 `scripts/hear clip.mp4 --out run` and `scripts/pyenv inject_test.py clip.mp4 --out inj --level-db -10 --words run/words.json --baseline run/cues.json`
 from the repo folder. Whisper is not deterministic, so counts can differ a little between runs.
+
+The effect benchmark also downloads two Musopen recordings from the Internet Archive, both marked CC0 on
+their item pages: *Fantasie Impromptu Op. 66* from https://archive.org/details/musopen-chopin and
+*Egmont Overture Op. 84* from https://archive.org/details/MusopenKickstarterRecordings . They are not
+included in this repo either.

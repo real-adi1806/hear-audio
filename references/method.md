@@ -70,6 +70,14 @@ Effect audio (`sfx.wav`) = non-voice STFT times the soft mask (effect magnitude 
 - Residual: 46 ms RMS of the effect track; rolling 20th-percentile floor over 6 s; an event starts
   9 dB above the floor (and above -60 dBFS), extends while 4 dB above, gaps under 80 ms merged, at least
   30 ms long, kept at a share of the mix of -30 dB or more (`--hi-db`, `--lo-db`, `--min-share-db`).
+- NMF gate (no bed only): a rank-40 NMF (Kullback-Leibler, 200 iterations, `random_state` 0) of the
+  whole non-voice magnitude spectrogram explains each frame as a sum of 40 learned parts. An event of
+  the effect track is kept only if, in at least one of its frames, the part of the non-voice energy
+  (40 Hz to 14 kHz) that the NMF leaves unexplained is -16 dB or more (`nmf_unexplained_db` in
+  cues.json; `--nmf-gate-db`). REPET-SIM explains a frame only if the whole frame recurs, so a new chord
+  over a familiar beat was left over as an event; NMF explains it from its parts. -16 dB is the
+  strictest value that kept every hit on the tuning mixes of `scripts/sfx_bench.py`; results in
+  `references/sfx-bench-before.json` and `references/sfx-bench-after.json`. With a bed the gate is off.
 - Onset = first spectral-flux peak (log magnitude, positive change, flux over 1.5 x its 1 s median) at
   or after the start; later peaks inside the event are `sub_onsets`.
 - Word gaps: (voice stem + effect track) between words, 0.2 s clear before and 0.1 s after any Whisper word (Whisper starts words late), 20 ms ramps;

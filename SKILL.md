@@ -22,6 +22,7 @@ $S/hear --help                                                           # cuts,
 Always run `$S/hear` from that folder, not a `hear` found on PATH: another copy on the machine can be older.
 A 98 s reel takes about 1 minute on an Apple M5 (measured 7 Dec: HTDemucs 5 s, Whisper medium 8 s,
 self-bed search 3 s, CLAP and AST 30 s for 120 events, pictures 6 s); a 5.4 minute film took 156 s. The
+NMF gate added since then took 6.9 s on 160 s of audio (9 Dec). The
 first run on a new machine downloads the four models (about 3.2 GB: whisper-medium-mlx, HTDemucs,
 laion/clap-htsat-unfused, MIT/ast-finetuned-audioset) into the Hugging Face cache; once they are there
 every run is offline. Python runs in an ephemeral uv environment with pinned versions (`scripts/pyenv`).
@@ -63,7 +64,8 @@ was removed around it).
 - **Music explained away.** With a bed: the bed is fitted in 1 s windows (sub-sample lag, signed gain per
   channel), and the effect track is the energy that none of three fits explains (waveform subtraction,
   fitted-bed magnitude, aligned-bed magnitude with a per-band median gain). Without a bed: the loop's own
-  repeats (self-bed: the 3 best-matching other places for each second, |corr| >= 0.85), else REPET-SIM.
+  repeats (self-bed: the 3 best-matching other places for each second, |corr| >= 0.85), else REPET-SIM;
+  then an event is dropped when a 40-part NMF of the non-voice stem explains it (NMF gate, -16 dB).
 - **Events:** effect-track level 9 dB above its rolling 6 s floor (hysteresis down to 4 dB), merged across
   gaps under 80 ms, kept at a share of the mix of -30 dB or more. Two more passes look in the VOICE stem,
   where separators put many effects: between words, and for whistle-like tones (one partial >= 900 Hz).
@@ -82,9 +84,12 @@ was removed around it).
 - **Detection: partial.** Best case (BS-RoFormer stems + exact bed) found 7 of 16 hidden test effects at
   10 dB under the voice and 5 of 16 at 20 dB under. Whooshes were never found and pops rarely: BOTH
   separators file them under voice (0.8 to 0.9 of a whoosh lands in the vocals stem). Without a bed it
-  found 6 of 16 at -10 dB and 1 of 16 at -20 dB (7 Dec default run, reel with no effects at all); with the music bed, 5 of 16 and 3 of 16.
-  False alarms: on two reels with no effects at all the default mode listed 81 and 76 candidates (all
-  marked "music leak possible", none in the trusted class); with the exact music bed, 8 (3 trusted).
+  found 5 of 16 at -10 dB and 3 of 16 at -20 dB with the music bed (7 Dec). With the exact music bed, a
+  reel with no effects at all gave 8 false alarms (3 trusted). Without a bed (the default) the scored
+  benchmark (`scripts/sfx_bench.py`, results in references/sfx-bench-after.json) still lists 20 to 59
+  false alarms per minute on music with no effects, and finds 5 to 9 of 16 test effects 10 dB under the
+  bed's loud level. The NMF gate halved the false alarms on synthetic music and cut Chopin piano from 36
+  to 28 per minute, with no effect lost; on an orchestral overture it changed nothing (59 per minute).
   So "no effects found" is NOT proof, and a list of candidates is not either. Look at `strips/` (a hidden whoosh is plainly
   visible there) and run `scripts/inject_test.py` on the reel to measure what it can and cannot see.
 - **Labels: weak.** Clean tonal effects are named right (ding, clock tick, magic sparkle). Leak and low

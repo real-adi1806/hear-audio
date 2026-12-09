@@ -107,7 +107,9 @@ not a hand-marked one).
 | Word starts, reel B | 195 of 201 matched; median 0.01 s; 83.1% within 0.10 s; 99% within 0.25 s |
 | File with no sound track | one-line message, exit 1 |
 
-Sound effects, on reels that have none (false alarms):
+Sound effects, on reels that have none (false alarms). The default-mode rows here were measured
+before the NMF gate (9 Dec), on private reels, and were not repeated; for the default mode now, see
+`scripts/sfx_bench.py` and references/sfx-bench-after.json. The rows with a bed are unchanged by the gate.
 | Run | Clear or audible "candidate effects" | Of those in the trusted class (bed matched exactly, or found in the voice stem) |
 |---|---|---|
 | Reel A, default (no bed; the loop's own repeats explain 94% of frames) | 81 | 0 |
