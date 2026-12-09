@@ -178,8 +178,7 @@ The gate lost no found effect on any mix. False alarms on music with no effects 
 pop, by 71% on synthetic arpeggios and by 22% on Chopin, and not at all on Egmont, the one mix kept out of
 tuning (only its before and after scores were run). So effects stay the weakest part: 20 to 59 false alarms per minute on music
 alone, and 5 to 9 of 16 test effects found on the real clips. The arpeggio mix was scored once while
-tuning (a stricter gate, -14 dB, kept only 1 of its 5 hits, which is why the gate is -16 dB), so it is not
-a clean hold-out. On the film, false alarms include the film's own sounds and breaths found between
+tuning the gate level, so it is not a clean hold-out. On the film, false alarms include the film's own sounds and breaths found between
 words, so its precision is a lower bound. The test effects are synthetic, so recall here is a best case.
 To rerun: `scripts/pyenv sfx_bench.py --json out.json`. The first run took 305 s on an Apple M5 (measured
 before the gate was added), most of it downloads, separation and transcription, which are then cached in
