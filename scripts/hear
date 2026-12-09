@@ -1,0 +1,4 @@
+#!/bin/bash
+# hear <video_or_audio> --out <dir> [--music-bed bed.wav] [--stems-dir dir] [--help for all options]
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+exec "$HERE/pyenv" "$HERE/hear.py" "$@"

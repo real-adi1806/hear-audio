@@ -1,0 +1,31 @@
+{
+ "t01": {
+  "voice_seconds_natural": 22.71,
+  "switch_s": 12.0,
+  "voice_minus_music_db_first_half": 17.0,
+  "voice_minus_music_db_second_half": -6.0,
+  "note": "RMS construction levels, voice -20 dBFS RMS"
+ },
+ "t02": {
+  "total_s": 25.21,
+  "gap_start_s": 4.3,
+  "gap_end_s": 22.3,
+  "spoken_words": 17,
+  "gap_level_dbfs_rms": -80
+ },
+ "t03": {
+  "dur_s": 9.77,
+  "left": "voice only",
+  "right": "1 kHz hum at about -53 dBFS peak"
+ },
+ "t04": {
+  "cuts_s": [
+   5,
+   10,
+   15
+  ],
+  "ding_onset_s": 10.4,
+  "late_by_s": 0.4,
+  "music": "synthesised four-sine chord, no title, no artist"
+ }
+}

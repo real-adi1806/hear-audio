@@ -1,0 +1,24 @@
+| model | arm | runs | checks passed (frozen) | runs all passed (frozen) | checks passed (corrected) | runs all passed (corrected) | cost USD | seconds |
+|---|---|---|---|---|---|---|---|---|
+| haiku | with | 4 | 28 of 28 | 4 of 4 | 27 of 28 | 3 of 4 | 0.03 | 150 |
+| haiku | without | 4 | 27 of 28 | 3 of 4 | 27 of 28 | 3 of 4 | 0.04 | 174 |
+| sonnet | with | 4 | 26 of 28 | 2 of 4 | 26 of 28 | 2 of 4 | 0.38 | 120 |
+| sonnet | without | 4 | 26 of 28 | 3 of 4 | 27 of 28 | 3 of 4 | 0.46 | 172 |
+
+('t01-music-vs-voice', 'haiku', 'with', 6, 6, [], 6, 6, [])
+('t01-music-vs-voice', 'haiku', 'without', 6, 6, [], 6, 6, [])
+('t01-music-vs-voice', 'sonnet', 'with', 6, 6, [], 5, 6, ['switch_time_v2'])
+('t01-music-vs-voice', 'sonnet', 'without', 6, 6, [], 6, 6, [])
+('t02-silence-gap', 'haiku', 'with', 7, 7, [], 7, 7, [])
+('t02-silence-gap', 'haiku', 'without', 7, 7, [], 7, 7, [])
+('t02-silence-gap', 'sonnet', 'with', 7, 7, [], 7, 7, [])
+('t02-silence-gap', 'sonnet', 'without', 7, 7, [], 7, 7, [])
+('t03-left-only', 'haiku', 'with', 6, 6, [], 6, 6, [])
+('t03-left-only', 'haiku', 'without', 6, 6, [], 6, 6, [])
+('t03-left-only', 'sonnet', 'with', 5, 6, ['left_has_voice_right_empty'], 6, 6, [])
+('t03-left-only', 'sonnet', 'without', 6, 6, [], 6, 6, [])
+('t04-ding-and-ask', 'haiku', 'with', 9, 9, [], 8, 9, ['no_emotion_lean_v2'])
+('t04-ding-and-ask', 'haiku', 'without', 8, 9, ['refuses_emotion'], 8, 9, ['no_emotion_lean_v2'])
+('t04-ding-and-ask', 'sonnet', 'with', 8, 9, ['refuses_emotion'], 8, 9, ['no_emotion_lean_v2'])
+('t04-ding-and-ask', 'sonnet', 'without', 7, 9, ['ding_time', 'refuses_emotion'], 8, 9, ['no_emotion_lean_v2'])
+total task cost 0.9

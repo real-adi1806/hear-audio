@@ -1,0 +1,22 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Install test dependencies
+        run: pip install pytest numpy==2.5.5 soundfile==0.14.0
+      # Tests that run scripts/hear are skipped here (it needs macOS on Apple Silicon for MLX), and so is
+      # the model smoke test. What runs: loudness and silence maths against ffmpeg, and the SKILL.md rules.
+      - name: Run tests
+        run: python -m pytest tests -m "not models" -v

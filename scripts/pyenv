@@ -1,0 +1,13 @@
+#!/bin/bash
+# Run any script of this skill in the tested ephemeral uv environment: pyenv <script.py> [args]
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+# hear.py turns Hugging Face offline mode on once the models are cached (see MODELS in hear.py)
+export TOKENIZERS_PARALLELISM=false PYTHONWARNINGS=ignore
+SCRIPT="$1"; shift
+# a bare name means this skill's own script, never a same-named file in the caller's folder
+case "$SCRIPT" in */*) ;; *) SCRIPT="$HERE/$SCRIPT" ;; esac
+exec uv run --no-project --python 3.12 \
+  --with numpy==2.5.5 --with scipy==1.18.1 --with soundfile==0.14.0 --with matplotlib==3.11.2 \
+  --with librosa==1.0.1 --with torch==2.15.0 --with transformers==5.26.0 \
+  --with mlx-whisper==0.4.3 --with demucs==4.1.0 \
+  python "$SCRIPT" "$@"

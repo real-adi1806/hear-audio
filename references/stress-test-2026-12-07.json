@@ -1,0 +1,2215 @@
+{
+ "note": "hear-audio stress test, 7 Dec 2026. truth = ffmpeg ebur128 and silencedetect (-60 dB, 0.5 s) on the original file; words_vs_ref = start-time agreement with the reel's build timings; 'final' = current code, 'before' = the code as first copied. film_mp4, numbers_m4a and cueA_mp3 'final' are reruns with cached stems and words after the last Whisper-flag change (their 'seconds' are from the first final pass: 156, 75, 116).",
+ "files": {
+  "cueA_mp3": {
+   "what": "instrumental cue, 241 s, mp3",
+   "final": {
+    "truth": {
+     "I": -11.1,
+     "TP": -0.1,
+     "LRA": 5.0,
+     "silences": [
+      [
+       239.086327,
+       240.953469
+      ]
+     ]
+    },
+    "skill": {
+     "I": -11.1,
+     "TP": -0.1,
+     "LRA": 5.0
+    },
+    "dI": 0.0,
+    "dTP": 0.0,
+    "dLRA": 0.0,
+    "skill_silences_listed": [
+     [
+      239.09,
+      240.95
+     ]
+    ],
+    "n_words": 0,
+    "n_doubtful": 421,
+    "words_vs_ref": null,
+    "music_under_voice_db": -41.3,
+    "events": 120,
+    "method": "self-bed (the loop's own repeats; 78% of frames, REPET-SIM elsewhere)",
+    "verdicts": {
+     "candidate effect": 104,
+     "voice leak": 2,
+     "probably music (no clean music model here, AST hears music)": 13,
+     "leak (CLAP hears music or speech)": 1
+    },
+    "seconds": "116s"
+   },
+   "before": {
+    "truth": {
+     "I": -11.1,
+     "TP": -0.1,
+     "LRA": 5.0,
+     "silences": [
+      [
+       239.086327,
+       240.953469
+      ]
+     ]
+    },
+    "skill": {
+     "I": -11.1,
+     "TP": -0.1,
+     "LRA": 5.0
+    },
+    "dI": 0.0,
+    "dTP": 0.0,
+    "dLRA": 0.0,
+    "skill_silences_listed": null,
+    "n_words": 381,
+    "n_doubtful": 36,
+    "words_vs_ref": null,
+    "music_under_voice_db": -42.1,
+    "events": 120,
+    "method": "self-bed (the loop's own repeats; 85% of frames, REPET-SIM elsewhere)",
+    "verdicts": {
+     "leak (CLAP hears music or speech)": 2,
+     "candidate effect": 95,
+     "probably music (no clean music model here, AST hears music)": 12,
+     "music (same pattern in the music track)": 8,
+     "voice leak": 2,
+     "candidate effect (tone)": 1
+    },
+    "seconds": "223s"
+   }
+  },
+  "film_mp4": {
+   "what": "narrated film, 325.8 s, mp4 (song alone 171.9 to 291.9 s)",
+   "final": {
+    "truth": {
+     "I": -15.1,
+     "TP": -1.5,
+     "LRA": 8.0,
+     "silences": [
+      [
+       170.9,
+       171.903958
+      ]
+     ]
+    },
+    "skill": {
+     "I": -15.1,
+     "TP": -1.5,
+     "LRA": 8.0
+    },
+    "dI": 0.0,
+    "dTP": 0.0,
+    "dLRA": 0.0,
+    "skill_silences_listed": [
+     [
+      170.9,
+      171.9
+     ]
+    ],
+    "n_words": 586,
+    "n_doubtful": 68,
+    "words_vs_ref": null,
+    "music_under_voice_db": 7.5,
+    "events": 120,
+    "method": "self-bed (the loop's own repeats; 40% of frames, REPET-SIM elsewhere)",
+    "verdicts": {
+     "candidate effect": 36,
+     "probably music (no clean music model here, AST hears music)": 61,
+     "voice or breath": 2,
+     "leak (CLAP hears music or speech)": 21
+    },
+    "seconds": "156s"
+   },
+   "before": {
+    "truth": {
+     "I": -15.1,
+     "TP": -1.5,
+     "LRA": 8.0,
+     "silences": [
+      [
+       170.9,
+       171.903958
+      ]
+     ]
+    },
+    "skill": {
+     "I": -15.1,
+     "TP": -1.5,
+     "LRA": 8.0
+    },
+    "dI": 0.0,
+    "dTP": 0.0,
+    "dLRA": 0.0,
+    "skill_silences_listed": null,
+    "n_words": 601,
+    "n_doubtful": 0,
+    "words_vs_ref": null,
+    "music_under_voice_db": 7.0,
+    "events": 120,
+    "method": "self-bed (the loop's own repeats; 42% of frames, REPET-SIM elsewhere)",
+    "verdicts": {
+     "candidate effect": 33,
+     "probably music (no clean music model here, AST hears music)": 65,
+     "candidate effect (tone)": 1,
+     "voice or breath": 2,
+     "leak (CLAP hears music or speech)": 19
+    },
+    "seconds": "448.6s(log)"
+   }
+  },
+  "fish_mp3": {
+   "what": "mono speech sample, 12 s, mp3",
+   "final": {
+    "truth": {
+     "I": -15.7,
+     "TP": -1.0,
+     "LRA": 1.2,
+     "silences": []
+    },
+    "skill": {
+     "I": -15.7,
+     "TP": -1.0,
+     "LRA": 1.2
+    },
+    "dI": 0.0,
+    "dTP": 0.0,
+    "dLRA": 0.0,
+    "skill_silences_listed": [],
+    "n_words": 44,
+    "n_doubtful": 0,
+    "words_vs_ref": null,
+    "music_under_voice_db": 46.6,
+    "events": 0,
+    "method": "repeat (REPET-SIM)",
+    "verdicts": {},
+    "seconds": "6s"
+   },
+   "before": {
+    "truth": {
+     "I": -15.7,
+     "TP": -1.0,
+     "LRA": 1.2,
+     "silences": []
+    },
+    "skill": {
+     "I": -15.7,
+     "TP": -4.0,
+     "LRA": 1.2
+    },
+    "dI": 0.0,
+    "dTP": -3.0,
+    "dLRA": 0.0,
+    "skill_silences_listed": null,
+    "n_words": 44,
+    "n_doubtful": 0,
+    "words_vs_ref": null,
+    "music_under_voice_db": 46.2,
+    "events": 0,
+    "method": "repeat (REPET-SIM)",
+    "verdicts": {},
+    "seconds": "6s"
+   }
+  },
+  "mov_105s": {
+   "what": "105 s mov (run with --no-asr)",
+   "final": {
+    "truth": {
+     "I": -25.3,
+     "TP": -3.3,
+     "LRA": 5.0,
+     "silences": []
+    },
+    "skill": {
+     "I": -25.3,
+     "TP": -3.3,
+     "LRA": 5.0
+    },
+    "dI": 0.0,
+    "dTP": 0.0,
+    "dLRA": 0.0,
+    "skill_silences_listed": [],
+    "n_words": null,
+    "n_doubtful": null,
+    "words_vs_ref": null,
+    "music_under_voice_db": 36.6,
+    "events": 13,
+    "method": "repeat (REPET-SIM)",
+    "verdicts": {
+     "candidate effect": 13
+    },
+    "seconds": "32s"
+   },
+   "before": {
+    "truth": {
+     "I": -25.3,
+     "TP": -3.3,
+     "LRA": 5.0,
+     "silences": []
+    },
+    "skill": {
+     "I": -25.3,
+     "TP": -3.3,
+     "LRA": 5.0
+    },
+    "dI": 0.0,
+    "dTP": 0.0,
+    "dLRA": 0.0,
+    "skill_silences_listed": null,
+    "n_words": null,
+    "n_doubtful": null,
+    "words_vs_ref": null,
+    "music_under_voice_db": 36.6,
+    "events": 11,
+    "method": "repeat (REPET-SIM)",
+    "verdicts": {
+     "candidate effect": 11
+    },
+    "seconds": "41s"
+   }
+  },
+  "musicA_wav": {
+   "what": "reel A music stem alone, wav",
+   "final": {
+    "truth": {
+     "I": -23.3,
+     "TP": -8.8,
+     "LRA": 2.1,
+     "silences": []
+    },
+    "skill": {
+     "I": -23.3,
+     "TP": -8.8,
+     "LRA": 2.1
+    },
+    "dI": 0.0,
+    "dTP": 0.0,
+    "dLRA": 0.0,
+    "skill_silences_listed": [],
+    "n_words": 1,
+    "n_doubtful": 1,
+    "words_vs_ref": null,
+    "music_under_voice_db": null,
+    "events": 82,
+    "method": "self-bed (the loop's own repeats; 92% of frames, REPET-SIM elsewhere)",
+    "verdicts": {
+     "candidate effect": 70,
+     "candidate effect (tone)": 8,
+     "leak (CLAP hears music or speech)": 2,
+     "music (same pattern in the music track)": 2
+    },
+    "seconds": "55s"
+   },
+   "before": {
+    "truth": {
+     "I": -23.3,
+     "TP": -8.8,
+     "LRA": 2.1,
+     "silences": []
+    },
+    "skill": {
+     "I": -23.3,
+     "TP": -8.8,
+     "LRA": 2.1
+    },
+    "dI": 0.0,
+    "dTP": 0.0,
+    "dLRA": 0.0,
+    "skill_silences_listed": null,
+    "n_words": 10,
+    "n_doubtful": 1,
+    "words_vs_ref": null,
+    "music_under_voice_db": null,
+    "events": 112,
+    "method": "self-bed (the loop's own repeats; 82% of frames, REPET-SIM elsewhere)",
+    "verdicts": {
+     "candidate effect": 94,
+     "music (same pattern in the music track)": 3,
+     "candidate effect (tone)": 9,
+     "leak (CLAP hears music or speech)": 4,
+     "probably music (no clean music model here, AST hears music)": 2
+    },
+    "seconds": "116s"
+   }
+  },
+  "noaudio_mov": {
+   "what": "1.6 s mov with no sound track",
+   "final": {
+    "truth": {
+     "I": null,
+     "TP": null,
+     "LRA": null,
+     "silences": []
+    },
+    "skill": null,
+    "dI": null,
+    "dTP": null,
+    "dLRA": null,
+    "skill_silences_listed": null,
+    "n_words": null,
+    "n_doubtful": null,
+    "words_vs_ref": null,
+    "music_under_voice_db": null,
+    "events": null,
+    "method": null,
+    "verdicts": null,
+    "seconds": "0s"
+   },
+   "before": {
+    "truth": {
+     "I": null,
+     "TP": null,
+     "LRA": null,
+     "silences": []
+    },
+    "skill": null,
+    "dI": null,
+    "dTP": null,
+    "dLRA": null,
+    "skill_silences_listed": null,
+    "n_words": null,
+    "n_doubtful": null,
+    "words_vs_ref": null,
+    "music_under_voice_db": null,
+    "events": null,
+    "method": null,
+    "verdicts": null,
+    "seconds": "0s"
+   }
+  },
+  "numbers_m4a": {
+   "what": "song with vocals, 128 s, m4a",
+   "final": {
+    "truth": {
+     "I": -12.9,
+     "TP": -0.1,
+     "LRA": 3.8,
+     "silences": [
+      [
+       122.861167,
+       127.978667
+      ]
+     ]
+    },
+    "skill": {
+     "I": -12.9,
+     "TP": -0.1,
+     "LRA": 3.8
+    },
+    "dI": 0.0,
+    "dTP": 0.0,
+    "dLRA": 0.0,
+    "skill_silences_listed": [
+     [
+      122.86,
+      127.98
+     ]
+    ],
+    "n_words": 96,
+    "n_doubtful": 78,
+    "words_vs_ref": null,
+    "music_under_voice_db": -4.0,
+    "events": 120,
+    "method": "repeat (REPET-SIM)",
+    "verdicts": {
+     "candidate effect": 58,
+     "probably music (no clean music model here, AST hears music)": 48,
+     "leak (CLAP hears music or speech)": 13,
+     "candidate effect (tone)": 1
+    },
+    "seconds": "75s"
+   },
+   "before": {
+    "truth": {
+     "I": -12.9,
+     "TP": -0.1,
+     "LRA": 3.8,
+     "silences": [
+      [
+       122.861167,
+       127.978667
+      ]
+     ]
+    },
+    "skill": {
+     "I": -12.9,
+     "TP": -0.1,
+     "LRA": 3.8
+    },
+    "dI": 0.0,
+    "dTP": 0.0,
+    "dLRA": 0.0,
+    "skill_silences_listed": null,
+    "n_words": 175,
+    "n_doubtful": 6,
+    "words_vs_ref": null,
+    "music_under_voice_db": -4.4,
+    "events": 120,
+    "method": "repeat (REPET-SIM)",
+    "verdicts": {
+     "probably music (no clean music model here, AST hears music)": 51,
+     "candidate effect": 55,
+     "leak (CLAP hears music or speech)": 13,
+     "candidate effect (tone)": 1
+    },
+    "seconds": "111s"
+   }
+  },
+  "reelA_mp4": {
+   "what": "narrated reel A, 98.5 s, mp4 (voice + music, no effects)",
+   "final": {
+    "truth": {
+     "I": -14.0,
+     "TP": -1.2,
+     "LRA": 3.0,
+     "silences": []
+    },
+    "skill": {
+     "I": -14.0,
+     "TP": -1.2,
+     "LRA": 3.0
+    },
+    "dI": 0.0,
+    "dTP": 0.0,
+    "dLRA": 0.0,
+    "skill_silences_listed": [],
+    "n_words": 320,
+    "n_doubtful": 0,
+    "words_vs_ref": {
+     "n_ref": 319,
+     "n_hyp": 320,
+     "matched": 309,
+     "match_share": 0.969,
+     "start_err_median_s": 0.01,
+     "start_err_p90_s": 0.09,
+     "start_err_max_s": 0.32,
+     "start_bias_median_s": 0.01,
+     "within_0.10s": 0.935,
+     "within_0.25s": 0.99,
+     "end_err_median_s": 0.01
+    },
+    "music_under_voice_db": 10.1,
+    "events": 120,
+    "method": "self-bed (the loop's own repeats; 94% of frames, REPET-SIM elsewhere)",
+    "verdicts": {
+     "candidate effect": 117,
+     "music (same pattern in the music track)": 3
+    },
+    "seconds": "83s"
+   },
+   "before": {
+    "truth": {
+     "I": -14.0,
+     "TP": -1.2,
+     "LRA": 3.0,
+     "silences": []
+    },
+    "skill": {
+     "I": -14.0,
+     "TP": -1.2,
+     "LRA": 3.0
+    },
+    "dI": 0.0,
+    "dTP": 0.0,
+    "dLRA": 0.0,
+    "skill_silences_listed": null,
+    "n_words": 320,
+    "n_doubtful": 0,
+    "words_vs_ref": {
+     "n_ref": 319,
+     "n_hyp": 320,
+     "matched": 309,
+     "match_share": 0.969,
+     "start_err_median_s": 0.01,
+     "start_err_p90_s": 0.09,
+     "start_err_max_s": 0.32,
+     "start_bias_median_s": 0.01,
+     "within_0.10s": 0.935,
+     "within_0.25s": 0.99,
+     "end_err_median_s": 0.01
+    },
+    "music_under_voice_db": 10.1,
+    "events": 120,
+    "method": "self-bed (the loop's own repeats; 91% of frames, REPET-SIM elsewhere)",
+    "verdicts": {
+     "candidate effect": 108,
+     "leak (CLAP hears music or speech)": 8,
+     "music (same pattern in the music track)": 2,
+     "voice leak": 2
+    },
+    "seconds": "143s"
+   }
+  },
+  "reelA_wav": {
+   "what": "reel A mix, wav 24-bit",
+   "final": {
+    "truth": {
+     "I": -14.0,
+     "TP": -1.2,
+     "LRA": 3.0,
+     "silences": []
+    },
+    "skill": {
+     "I": -14.0,
+     "TP": -1.2,
+     "LRA": 3.0
+    },
+    "dI": 0.0,
+    "dTP": 0.0,
+    "dLRA": 0.0,
+    "skill_silences_listed": [],
+    "n_words": 320,
+    "n_doubtful": 0,
+    "words_vs_ref": {
+     "n_ref": 319,
+     "n_hyp": 320,
+     "matched": 309,
+     "match_share": 0.969,
+     "start_err_median_s": 0.01,
+     "start_err_p90_s": 0.09,
+     "start_err_max_s": 0.32,
+     "start_bias_median_s": 0.01,
+     "within_0.10s": 0.935,
+     "within_0.25s": 0.99,
+     "end_err_median_s": 0.01
+    },
+    "music_under_voice_db": 10.1,
+    "events": 120,
+    "method": "self-bed (the loop's own repeats; 94% of frames, REPET-SIM elsewhere)",
+    "verdicts": {
+     "candidate effect": 117,
+     "music (same pattern in the music track)": 3
+    },
+    "seconds": "64s"
+   },
+   "before": {
+    "truth": {
+     "I": -14.0,
+     "TP": -1.2,
+     "LRA": 3.0,
+     "silences": []
+    },
+    "skill": {
+     "I": -14.0,
+     "TP": -1.2,
+     "LRA": 3.0
+    },
+    "dI": 0.0,
+    "dTP": 0.0,
+    "dLRA": 0.0,
+    "skill_silences_listed": null,
+    "n_words": 320,
+    "n_doubtful": 0,
+    "words_vs_ref": {
+     "n_ref": 319,
+     "n_hyp": 320,
+     "matched": 309,
+     "match_share": 0.969,
+     "start_err_median_s": 0.01,
+     "start_err_p90_s": 0.09,
+     "start_err_max_s": 0.32,
+     "start_bias_median_s": 0.01,
+     "within_0.10s": 0.935,
+     "within_0.25s": 0.99,
+     "end_err_median_s": 0.01
+    },
+    "music_under_voice_db": 9.9,
+    "events": 120,
+    "method": "self-bed (the loop's own repeats; 94% of frames, REPET-SIM elsewhere)",
+    "verdicts": {
+     "candidate effect": 115,
+     "leak (CLAP hears music or speech)": 2,
+     "music (same pattern in the music track)": 3
+    },
+    "seconds": "117s"
+   }
+  },
+  "reelB_mp4": {
+   "what": "narrated reel B, 75.3 s, mp4, 1 s digital silence",
+   "final": {
+    "truth": {
+     "I": -14.0,
+     "TP": -1.1,
+     "LRA": 3.0,
+     "silences": [
+      [
+       43.433333,
+       44.463292
+      ]
+     ]
+    },
+    "skill": {
+     "I": -14.0,
+     "TP": -1.1,
+     "LRA": 3.0
+    },
+    "dI": 0.0,
+    "dTP": 0.0,
+    "dLRA": 0.0,
+    "skill_silences_listed": [
+     [
+      43.43,
+      44.46
+     ]
+    ],
+    "n_words": 203,
+    "n_doubtful": 0,
+    "words_vs_ref": {
+     "n_ref": 201,
+     "n_hyp": 203,
+     "matched": 195,
+     "match_share": 0.97,
+     "start_err_median_s": 0.01,
+     "start_err_p90_s": 0.16,
+     "start_err_max_s": 0.455,
+     "start_bias_median_s": 0.007,
+     "within_0.10s": 0.831,
+     "within_0.25s": 0.99,
+     "end_err_median_s": 0.01
+    },
+    "music_under_voice_db": 11.8,
+    "events": 120,
+    "method": "repeat (REPET-SIM)",
+    "verdicts": {
+     "candidate effect": 103,
+     "probably music (no clean music model here, AST hears music)": 16,
+     "leak (CLAP hears music or speech)": 1
+    },
+    "seconds": "72s"
+   },
+   "before": {
+    "truth": {
+     "I": -14.0,
+     "TP": -1.1,
+     "LRA": 3.0,
+     "silences": [
+      [
+       43.433333,
+       44.463292
+      ]
+     ]
+    },
+    "skill": {
+     "I": -14.0,
+     "TP": -1.1,
+     "LRA": 3.0
+    },
+    "dI": 0.0,
+    "dTP": 0.0,
+    "dLRA": 0.0,
+    "skill_silences_listed": null,
+    "n_words": 203,
+    "n_doubtful": 0,
+    "words_vs_ref": {
+     "n_ref": 201,
+     "n_hyp": 203,
+     "matched": 195,
+     "match_share": 0.97,
+     "start_err_median_s": 0.01,
+     "start_err_p90_s": 0.16,
+     "start_err_max_s": 0.455,
+     "start_bias_median_s": 0.007,
+     "within_0.10s": 0.831,
+     "within_0.25s": 0.99,
+     "end_err_median_s": 0.01
+    },
+    "music_under_voice_db": 11.8,
+    "events": 120,
+    "method": "repeat (REPET-SIM)",
+    "verdicts": {
+     "probably music (no clean music model here, AST hears music)": 16,
+     "candidate effect": 102,
+     "voice leak": 1,
+     "leak (CLAP hears music or speech)": 1
+    },
+    "seconds": "114.1s(log)"
+   }
+  },
+  "ref13100_m4a": {
+   "what": "third-party narrated reel, 125 s, m4a",
+   "final": {
+    "truth": {
+     "I": -14.3,
+     "TP": -0.2,
+     "LRA": 2.3,
+     "silences": []
+    },
+    "skill": {
+     "I": -14.3,
+     "TP": -0.2,
+     "LRA": 2.3
+    },
+    "dI": 0.0,
+    "dTP": 0.0,
+    "dLRA": 0.0,
+    "skill_silences_listed": [],
+    "n_words": 432,
+    "n_doubtful": 0,
+    "words_vs_ref": null,
+    "music_under_voice_db": 9.1,
+    "events": 120,
+    "method": "self-bed (the loop's own repeats; 91% of frames, REPET-SIM elsewhere)",
+    "verdicts": {
+     "candidate effect": 80,
+     "leak (CLAP hears music or speech)": 37,
+     "candidate effect (tone)": 1,
+     "music (same pattern in the music track)": 2
+    },
+    "seconds": "75s"
+   },
+   "before": {
+    "truth": {
+     "I": -14.3,
+     "TP": -0.2,
+     "LRA": 2.3,
+     "silences": []
+    },
+    "skill": {
+     "I": -14.3,
+     "TP": -0.2,
+     "LRA": 2.3
+    },
+    "dI": 0.0,
+    "dTP": 0.0,
+    "dLRA": 0.0,
+    "skill_silences_listed": null,
+    "n_words": 432,
+    "n_doubtful": 0,
+    "words_vs_ref": null,
+    "music_under_voice_db": 9.1,
+    "events": 120,
+    "method": "self-bed (the loop's own repeats; 91% of frames, REPET-SIM elsewhere)",
+    "verdicts": {
+     "candidate effect": 82,
+     "leak (CLAP hears music or speech)": 32,
+     "voice leak": 2,
+     "candidate effect (tone)": 1,
+     "music (same pattern in the music track)": 3
+    },
+    "seconds": "94s"
+   }
+  },
+  "ref34996_m4a": {
+   "what": "third-party reel, 18.7 s, m4a",
+   "final": {
+    "truth": {
+     "I": -14.1,
+     "TP": -2.7,
+     "LRA": 1.7,
+     "silences": [
+      [
+       17.955533,
+       18.667392
+      ]
+     ]
+    },
+    "skill": {
+     "I": -14.1,
+     "TP": -2.7,
+     "LRA": 1.7
+    },
+    "dI": 0.0,
+    "dTP": 0.0,
+    "dLRA": 0.0,
+    "skill_silences_listed": [
+     [
+      17.96,
+      18.67
+     ]
+    ],
+    "n_words": 68,
+    "n_doubtful": 0,
+    "words_vs_ref": null,
+    "music_under_voice_db": 42.9,
+    "events": 3,
+    "method": "repeat (REPET-SIM)",
+    "verdicts": {
+     "candidate effect": 3
+    },
+    "seconds": "10s"
+   },
+   "before": {
+    "truth": {
+     "I": -14.1,
+     "TP": -2.7,
+     "LRA": 1.7,
+     "silences": [
+      [
+       17.955533,
+       18.667392
+      ]
+     ]
+    },
+    "skill": {
+     "I": -14.1,
+     "TP": -2.7,
+     "LRA": 1.7
+    },
+    "dI": 0.0,
+    "dTP": 0.0,
+    "dLRA": 0.0,
+    "skill_silences_listed": null,
+    "n_words": 68,
+    "n_doubtful": 0,
+    "words_vs_ref": null,
+    "music_under_voice_db": 42.6,
+    "events": 3,
+    "method": "repeat (REPET-SIM)",
+    "verdicts": {
+     "candidate effect": 3
+    },
+    "seconds": "10s"
+   }
+  },
+  "voiceA_wav": {
+   "what": "reel A voice track alone, mono wav",
+   "final": {
+    "truth": {
+     "I": -15.5,
+     "TP": -0.6,
+     "LRA": 3.3,
+     "silences": [
+      [
+       18.419979,
+       19.064187
+      ],
+      [
+       50.167313,
+       50.745875
+      ],
+      [
+       86.644708,
+       87.196583
+      ],
+      [
+       95.058667,
+       98.466667
+      ]
+     ]
+    },
+    "skill": {
+     "I": -15.5,
+     "TP": -0.6,
+     "LRA": 3.3
+    },
+    "dI": 0.0,
+    "dTP": 0.0,
+    "dLRA": 0.0,
+    "skill_silences_listed": [
+     [
+      18.42,
+      19.06
+     ],
+     [
+      50.17,
+      50.75
+     ],
+     [
+      86.64,
+      87.2
+     ],
+     [
+      95.06,
+      98.47
+     ]
+    ],
+    "n_words": 320,
+    "n_doubtful": 0,
+    "words_vs_ref": {
+     "n_ref": 319,
+     "n_hyp": 320,
+     "matched": 306,
+     "match_share": 0.959,
+     "start_err_median_s": 0.01,
+     "start_err_p90_s": 0.075,
+     "start_err_max_s": 0.32,
+     "start_bias_median_s": 0.0,
+     "within_0.10s": 0.941,
+     "within_0.25s": 0.99,
+     "end_err_median_s": 0.01
+    },
+    "music_under_voice_db": 46.6,
+    "events": 4,
+    "method": "repeat (REPET-SIM)",
+    "verdicts": {
+     "candidate effect (tone)": 1,
+     "candidate effect": 3
+    },
+    "seconds": "28s"
+   },
+   "before": {
+    "truth": {
+     "I": -15.5,
+     "TP": -0.6,
+     "LRA": 3.3,
+     "silences": [
+      [
+       18.419979,
+       19.064187
+      ],
+      [
+       50.167313,
+       50.745875
+      ],
+      [
+       86.644708,
+       87.196583
+      ],
+      [
+       95.058667,
+       98.466667
+      ]
+     ]
+    },
+    "skill": {
+     "I": -15.5,
+     "TP": -3.6,
+     "LRA": 3.3
+    },
+    "dI": 0.0,
+    "dTP": -3.0,
+    "dLRA": 0.0,
+    "skill_silences_listed": null,
+    "n_words": 320,
+    "n_doubtful": 0,
+    "words_vs_ref": {
+     "n_ref": 319,
+     "n_hyp": 320,
+     "matched": 306,
+     "match_share": 0.959,
+     "start_err_median_s": 0.01,
+     "start_err_p90_s": 0.075,
+     "start_err_max_s": 0.32,
+     "start_bias_median_s": 0.003,
+     "within_0.10s": 0.938,
+     "within_0.25s": 0.99,
+     "end_err_median_s": 0.01
+    },
+    "music_under_voice_db": 45.9,
+    "events": 3,
+    "method": "repeat (REPET-SIM)",
+    "verdicts": {
+     "candidate effect (tone)": 1,
+     "candidate effect": 2
+    },
+    "seconds": "44s"
+   }
+  }
+ },
+ "injection_reel_A": {
+  "m10-bed": {
+   "level_vs_voice_db": -10.0,
+   "music_model": "bed",
+   "stems": "htdemucs (vocals vs drums+bass+other), run here",
+   "n_injected": 16,
+   "found": 9,
+   "true_hits_vs_baseline": 5,
+   "found_within_0.15s": 6,
+   "found_as_candidate": 9,
+   "label_top1_ok": 2,
+   "label_top3_ok": 3,
+   "label_top3_ok_on_true_hits": 3,
+   "other_events": 61,
+   "rows": [
+    {
+     "kind": "pop",
+     "onset": 5.0,
+     "length": 0.04,
+     "level_vs_voice_db": -10.0,
+     "found": false
+    },
+    {
+     "kind": "whoosh",
+     "onset": 10.9,
+     "length": 0.6,
+     "level_vs_voice_db": -10.0,
+     "found": false
+    },
+    {
+     "kind": "thud",
+     "onset": 16.8,
+     "length": 0.3,
+     "level_vs_voice_db": -10.0,
+     "found": false
+    },
+    {
+     "kind": "glide",
+     "onset": 22.69,
+     "length": 0.35,
+     "level_vs_voice_db": -10.0,
+     "found": true,
+     "baseline_event_there": true,
+     "level_gain_over_baseline_db": 5.9,
+     "true_hit": false,
+     "event_id": 18,
+     "event_onset": 22.837,
+     "onset_error_s": 0.147,
+     "measured_vs_voice_db": -26.0,
+     "tier": "C faint",
+     "verdict": "candidate effect",
+     "found_in": "residual",
+     "clap_top3": [
+      "cash register",
+      "glitch",
+      "clock tick"
+     ],
+     "label_top1_ok": false,
+     "label_top3_ok": false
+    },
+    {
+     "kind": "ding",
+     "onset": 28.59,
+     "length": 1.2,
+     "level_vs_voice_db": -10.0,
+     "found": true,
+     "baseline_event_there": true,
+     "level_gain_over_baseline_db": 6.9,
+     "true_hit": true,
+     "event_id": 22,
+     "event_onset": 28.537,
+     "onset_error_s": -0.053,
+     "measured_vs_voice_db": -10.7,
+     "tier": "B audible",
+     "verdict": "candidate effect",
+     "found_in": "residual",
+     "clap_top3": [
+      "ding",
+      "cash register",
+      "beep"
+     ],
+     "label_top1_ok": true,
+     "label_top3_ok": true
+    },
+    {
+     "kind": "ticks",
+     "onset": 34.49,
+     "length": 1.6,
+     "level_vs_voice_db": -10.0,
+     "found": false
+    },
+    {
+     "kind": "sparkle",
+     "onset": 40.39,
+     "length": 0.8,
+     "level_vs_voice_db": -10.0,
+     "found": true,
+     "baseline_event_there": true,
+     "level_gain_over_baseline_db": 11.7,
+     "true_hit": true,
+     "event_id": 31,
+     "event_onset": 40.403,
+     "onset_error_s": 0.013,
+     "measured_vs_voice_db": -13.7,
+     "tier": "B audible",
+     "verdict": "candidate effect",
+     "found_in": "residual",
+     "clap_top3": [
+      "glass shatter",
+      "cash register",
+      "door"
+     ],
+     "label_top1_ok": false,
+     "label_top3_ok": false
+    },
+    {
+     "kind": "riser",
+     "onset": 46.28,
+     "length": 1.5,
+     "level_vs_voice_db": -10.0,
+     "found": true,
+     "baseline_event_there": true,
+     "level_gain_over_baseline_db": 5.1,
+     "true_hit": false,
+     "event_id": 38,
+     "event_onset": 46.231,
+     "onset_error_s": -0.049,
+     "measured_vs_voice_db": -30.9,
+     "tier": "C faint",
+     "verdict": "candidate effect",
+     "found_in": "residual",
+     "clap_top3": [
+      "glitch",
+      "cartoon boing",
+      "cash register"
+     ],
+     "label_top1_ok": false,
+     "label_top3_ok": false
+    },
+    {
+     "kind": "ding",
+     "onset": 52.18,
+     "length": 1.2,
+     "level_vs_voice_db": -10.0,
+     "found": true,
+     "baseline_event_there": false,
+     "level_gain_over_baseline_db": null,
+     "true_hit": true,
+     "event_id": 41,
+     "event_onset": 52.175,
+     "onset_error_s": -0.005,
+     "measured_vs_voice_db": -8.7,
+     "tier": "A clear",
+     "verdict": "candidate effect",
+     "found_in": "residual",
+     "clap_top3": [
+      "ding",
+      "cash register",
+      "beep"
+     ],
+     "label_top1_ok": true,
+     "label_top3_ok": true
+    },
+    {
+     "kind": "ticks",
+     "onset": 58.08,
+     "length": 1.6,
+     "level_vs_voice_db": -10.0,
+     "found": false
+    },
+    {
+     "kind": "sparkle",
+     "onset": 63.98,
+     "length": 0.8,
+     "level_vs_voice_db": -10.0,
+     "found": true,
+     "baseline_event_there": false,
+     "level_gain_over_baseline_db": null,
+     "true_hit": true,
+     "event_id": 50,
+     "event_onset": 63.901,
+     "onset_error_s": -0.079,
+     "measured_vs_voice_db": -10.7,
+     "tier": "B audible",
+     "verdict": "candidate effect",
+     "found_in": "residual",
+     "clap_top3": [
+      "cash register",
+      "coin",
+      "magic sparkle"
+     ],
+     "label_top1_ok": false,
+     "label_top3_ok": true
+    },
+    {
+     "kind": "riser",
+     "onset": 69.88,
+     "length": 1.5,
+     "level_vs_voice_db": -10.0,
+     "found": true,
+     "baseline_event_there": false,
+     "level_gain_over_baseline_db": null,
+     "true_hit": true,
+     "event_id": 55,
+     "event_onset": 69.718,
+     "onset_error_s": -0.162,
+     "measured_vs_voice_db": -14.7,
+     "tier": "A clear",
+     "verdict": "candidate effect",
+     "found_in": "residual",
+     "clap_top3": [
+      "slide whistle",
+      "whistle",
+      "dog whimper"
+     ],
+     "label_top1_ok": false,
+     "label_top3_ok": false
+    },
+    {
+     "kind": "pop",
+     "onset": 75.77,
+     "length": 0.04,
+     "level_vs_voice_db": -10.0,
+     "found": false
+    },
+    {
+     "kind": "whoosh",
+     "onset": 81.67,
+     "length": 0.6,
+     "level_vs_voice_db": -10.0,
+     "found": false
+    },
+    {
+     "kind": "thud",
+     "onset": 87.57,
+     "length": 0.3,
+     "level_vs_voice_db": -10.0,
+     "found": true,
+     "baseline_event_there": true,
+     "level_gain_over_baseline_db": 0.6,
+     "true_hit": false,
+     "event_id": 63,
+     "event_onset": 87.226,
+     "onset_error_s": -0.344,
+     "measured_vs_voice_db": -12.4,
+     "tier": "C faint",
+     "verdict": "candidate effect",
+     "found_in": "residual",
+     "clap_top3": [
+      "cash register",
+      "heartbeat",
+      "glitch"
+     ],
+     "label_top1_ok": false,
+     "label_top3_ok": false
+    },
+    {
+     "kind": "glide",
+     "onset": 93.47,
+     "length": 0.35,
+     "level_vs_voice_db": -10.0,
+     "found": true,
+     "baseline_event_there": true,
+     "level_gain_over_baseline_db": 0.1,
+     "true_hit": false,
+     "event_id": 70,
+     "event_onset": 91.986,
+     "onset_error_s": -1.484,
+     "measured_vs_voice_db": -20.0,
+     "tier": "C faint",
+     "verdict": "candidate effect",
+     "found_in": "residual",
+     "clap_top3": [
+      "laugh",
+      "cash register",
+      "glitch"
+     ],
+     "label_top1_ok": false,
+     "label_top3_ok": false
+    }
+   ]
+  },
+  "m20-bed": {
+   "level_vs_voice_db": -20.0,
+   "music_model": "bed",
+   "stems": "htdemucs (vocals vs drums+bass+other), run here",
+   "n_injected": 16,
+   "found": 8,
+   "true_hits_vs_baseline": 3,
+   "found_within_0.15s": 5,
+   "found_as_candidate": 8,
+   "label_top1_ok": 0,
+   "label_top3_ok": 2,
+   "label_top3_ok_on_true_hits": 1,
+   "other_events": 60,
+   "rows": [
+    {
+     "kind": "pop",
+     "onset": 5.0,
+     "length": 0.04,
+     "level_vs_voice_db": -20.0,
+     "found": false
+    },
+    {
+     "kind": "whoosh",
+     "onset": 10.9,
+     "length": 0.6,
+     "level_vs_voice_db": -20.0,
+     "found": false
+    },
+    {
+     "kind": "thud",
+     "onset": 16.8,
+     "length": 0.3,
+     "level_vs_voice_db": -20.0,
+     "found": false
+    },
+    {
+     "kind": "glide",
+     "onset": 22.69,
+     "length": 0.35,
+     "level_vs_voice_db": -20.0,
+     "found": true,
+     "baseline_event_there": true,
+     "level_gain_over_baseline_db": 4.3,
+     "true_hit": false,
+     "event_id": 18,
+     "event_onset": 22.837,
+     "onset_error_s": 0.147,
+     "measured_vs_voice_db": -27.5,
+     "tier": "C faint",
+     "verdict": "candidate effect",
+     "found_in": "residual",
+     "clap_top3": [
+      "cash register",
+      "glitch",
+      "clock tick"
+     ],
+     "label_top1_ok": false,
+     "label_top3_ok": false
+    },
+    {
+     "kind": "ding",
+     "onset": 28.59,
+     "length": 1.2,
+     "level_vs_voice_db": -20.0,
+     "found": true,
+     "baseline_event_there": true,
+     "level_gain_over_baseline_db": -0.1,
+     "true_hit": false,
+     "event_id": 22,
+     "event_onset": 28.537,
+     "onset_error_s": -0.053,
+     "measured_vs_voice_db": -17.7,
+     "tier": "C faint",
+     "verdict": "candidate effect",
+     "found_in": "residual",
+     "clap_top3": [
+      "cash register",
+      "ding",
+      "beep"
+     ],
+     "label_top1_ok": false,
+     "label_top3_ok": true
+    },
+    {
+     "kind": "ticks",
+     "onset": 34.49,
+     "length": 1.6,
+     "level_vs_voice_db": -20.0,
+     "found": false
+    },
+    {
+     "kind": "sparkle",
+     "onset": 40.39,
+     "length": 0.8,
+     "level_vs_voice_db": -20.0,
+     "found": true,
+     "baseline_event_there": true,
+     "level_gain_over_baseline_db": 3.2,
+     "true_hit": false,
+     "event_id": 30,
+     "event_onset": 40.519,
+     "onset_error_s": 0.129,
+     "measured_vs_voice_db": -22.4,
+     "tier": "B audible",
+     "verdict": "candidate effect",
+     "found_in": "residual",
+     "clap_top3": [
+      "cash register",
+      "camera shutter",
+      "ding"
+     ],
+     "label_top1_ok": false,
+     "label_top3_ok": false
+    },
+    {
+     "kind": "riser",
+     "onset": 46.28,
+     "length": 1.5,
+     "level_vs_voice_db": -20.0,
+     "found": true,
+     "baseline_event_there": true,
+     "level_gain_over_baseline_db": 6.0,
+     "true_hit": true,
+     "event_id": 38,
+     "event_onset": 46.231,
+     "onset_error_s": -0.049,
+     "measured_vs_voice_db": -30.0,
+     "tier": "C faint",
+     "verdict": "candidate effect",
+     "found_in": "residual",
+     "clap_top3": [
+      "cartoon boing",
+      "glitch",
+      "cash register"
+     ],
+     "label_top1_ok": false,
+     "label_top3_ok": false
+    },
+    {
+     "kind": "ding",
+     "onset": 52.18,
+     "length": 1.2,
+     "level_vs_voice_db": -20.0,
+     "found": true,
+     "baseline_event_there": false,
+     "level_gain_over_baseline_db": null,
+     "true_hit": true,
+     "event_id": 41,
+     "event_onset": 52.175,
+     "onset_error_s": -0.005,
+     "measured_vs_voice_db": -19.5,
+     "tier": "B audible",
+     "verdict": "candidate effect",
+     "found_in": "residual",
+     "clap_top3": [
+      "cash register",
+      "ding",
+      "beep"
+     ],
+     "label_top1_ok": false,
+     "label_top3_ok": true
+    },
+    {
+     "kind": "ticks",
+     "onset": 58.08,
+     "length": 1.6,
+     "level_vs_voice_db": -20.0,
+     "found": false
+    },
+    {
+     "kind": "sparkle",
+     "onset": 63.98,
+     "length": 0.8,
+     "level_vs_voice_db": -20.0,
+     "found": true,
+     "baseline_event_there": false,
+     "level_gain_over_baseline_db": null,
+     "true_hit": true,
+     "event_id": 50,
+     "event_onset": 63.669,
+     "onset_error_s": -0.311,
+     "measured_vs_voice_db": -18.9,
+     "tier": "C faint",
+     "verdict": "candidate effect",
+     "found_in": "residual",
+     "clap_top3": [
+      "cash register",
+      "glass shatter",
+      "door"
+     ],
+     "label_top1_ok": false,
+     "label_top3_ok": false
+    },
+    {
+     "kind": "riser",
+     "onset": 69.88,
+     "length": 1.5,
+     "level_vs_voice_db": -20.0,
+     "found": false
+    },
+    {
+     "kind": "pop",
+     "onset": 75.77,
+     "length": 0.04,
+     "level_vs_voice_db": -20.0,
+     "found": false
+    },
+    {
+     "kind": "whoosh",
+     "onset": 81.67,
+     "length": 0.6,
+     "level_vs_voice_db": -20.0,
+     "found": false
+    },
+    {
+     "kind": "thud",
+     "onset": 87.57,
+     "length": 0.3,
+     "level_vs_voice_db": -20.0,
+     "found": true,
+     "baseline_event_there": true,
+     "level_gain_over_baseline_db": 0.2,
+     "true_hit": false,
+     "event_id": 63,
+     "event_onset": 87.737,
+     "onset_error_s": 0.167,
+     "measured_vs_voice_db": -13.7,
+     "tier": "C faint",
+     "verdict": "candidate effect",
+     "found_in": "residual",
+     "clap_top3": [
+      "cartoon boing",
+      "pop",
+      "bubble pop"
+     ],
+     "label_top1_ok": false,
+     "label_top3_ok": false
+    },
+    {
+     "kind": "glide",
+     "onset": 93.47,
+     "length": 0.35,
+     "level_vs_voice_db": -20.0,
+     "found": true,
+     "baseline_event_there": true,
+     "level_gain_over_baseline_db": -0.1,
+     "true_hit": false,
+     "event_id": 68,
+     "event_onset": 91.986,
+     "onset_error_s": -1.484,
+     "measured_vs_voice_db": -20.2,
+     "tier": "C faint",
+     "verdict": "candidate effect",
+     "found_in": "residual",
+     "clap_top3": [
+      "laugh",
+      "cash register",
+      "glitch"
+     ],
+     "label_top1_ok": false,
+     "label_top3_ok": false
+    }
+   ]
+  },
+  "m10-default": {
+   "level_vs_voice_db": -10.0,
+   "music_model": "self-bed (the loop's own repeats; 90% of frames, REPET-SIM elsewhere)",
+   "stems": "htdemucs (vocals vs drums+bass+other), run here",
+   "n_injected": 16,
+   "found": 14,
+   "true_hits_vs_baseline": 6,
+   "found_within_0.15s": 8,
+   "found_as_candidate": 13,
+   "label_top1_ok": 3,
+   "label_top3_ok": 4,
+   "label_top3_ok_on_true_hits": 2,
+   "other_events": 106,
+   "rows": [
+    {
+     "kind": "pop",
+     "onset": 5.0,
+     "length": 0.04,
+     "level_vs_voice_db": -10.0,
+     "found": true,
+     "baseline_event_there": false,
+     "level_gain_over_baseline_db": null,
+     "true_hit": true,
+     "event_id": 3,
+     "event_onset": 5.201,
+     "onset_error_s": 0.201,
+     "measured_vs_voice_db": -17.6,
+     "tier": "C faint",
+     "verdict": "candidate effect",
+     "found_in": "residual",
+     "clap_top3": [
+      "cartoon boing",
+      "notification",
+      "glitch"
+     ],
+     "label_top1_ok": false,
+     "label_top3_ok": false
+    },
+    {
+     "kind": "whoosh",
+     "onset": 10.9,
+     "length": 0.6,
+     "level_vs_voice_db": -10.0,
+     "found": true,
+     "baseline_event_there": true,
+     "level_gain_over_baseline_db": 0.2,
+     "true_hit": false,
+     "event_id": 13,
+     "event_onset": 10.588,
+     "onset_error_s": -0.312,
+     "measured_vs_voice_db": -17.9,
+     "tier": "B audible",
+     "verdict": "candidate effect",
+     "found_in": "residual",
+     "clap_top3": [
+      "laugh",
+      "cartoon boing",
+      "ding"
+     ],
+     "label_top1_ok": false,
+     "label_top3_ok": false
+    },
+    {
+     "kind": "thud",
+     "onset": 16.8,
+     "length": 0.3,
+     "level_vs_voice_db": -10.0,
+     "found": true,
+     "baseline_event_there": true,
+     "level_gain_over_baseline_db": 0.0,
+     "true_hit": false,
+     "event_id": 20,
+     "event_onset": 16.625,
+     "onset_error_s": -0.175,
+     "measured_vs_voice_db": -21.2,
+     "tier": "B audible",
+     "verdict": "candidate effect",
+     "found_in": "residual",
+     "clap_top3": [
+      "record scratch",
+      "music",
+      "laugh"
+     ],
+     "label_top1_ok": false,
+     "label_top3_ok": false
+    },
+    {
+     "kind": "glide",
+     "onset": 22.69,
+     "length": 0.35,
+     "level_vs_voice_db": -10.0,
+     "found": true,
+     "baseline_event_there": false,
+     "level_gain_over_baseline_db": null,
+     "true_hit": true,
+     "event_id": 29,
+     "event_onset": 23.034,
+     "onset_error_s": 0.344,
+     "measured_vs_voice_db": -13.4,
+     "tier": "B audible",
+     "verdict": "candidate effect",
+     "found_in": "residual",
+     "clap_top3": [
+      "notification",
+      "chime",
+      "music"
+     ],
+     "label_top1_ok": false,
+     "label_top3_ok": false
+    },
+    {
+     "kind": "ding",
+     "onset": 28.59,
+     "length": 1.2,
+     "level_vs_voice_db": -10.0,
+     "found": true,
+     "baseline_event_there": true,
+     "level_gain_over_baseline_db": -0.2,
+     "true_hit": false,
+     "event_id": 35,
+     "event_onset": 28.537,
+     "onset_error_s": -0.053,
+     "measured_vs_voice_db": -7.8,
+     "tier": "B audible",
+     "verdict": "candidate effect",
+     "found_in": "residual",
+     "clap_top3": [
+      "notification",
+      "chime",
+      "glitch"
+     ],
+     "label_top1_ok": true,
+     "label_top3_ok": true
+    },
+    {
+     "kind": "ticks",
+     "onset": 34.49,
+     "length": 1.6,
+     "level_vs_voice_db": -10.0,
+     "found": false
+    },
+    {
+     "kind": "sparkle",
+     "onset": 40.39,
+     "length": 0.8,
+     "level_vs_voice_db": -10.0,
+     "found": true,
+     "baseline_event_there": true,
+     "level_gain_over_baseline_db": 3.6,
+     "true_hit": false,
+     "event_id": 45,
+     "event_onset": 40.31,
+     "onset_error_s": -0.08,
+     "measured_vs_voice_db": -10.9,
+     "tier": "A clear",
+     "verdict": "candidate effect",
+     "found_in": "residual",
+     "clap_top3": [
+      "glitch",
+      "chime",
+      "notification"
+     ],
+     "label_top1_ok": false,
+     "label_top3_ok": true
+    },
+    {
+     "kind": "riser",
+     "onset": 46.28,
+     "length": 1.5,
+     "level_vs_voice_db": -10.0,
+     "found": true,
+     "baseline_event_there": false,
+     "level_gain_over_baseline_db": null,
+     "true_hit": true,
+     "event_id": 53,
+     "event_onset": 46.231,
+     "onset_error_s": -0.049,
+     "measured_vs_voice_db": -18.7,
+     "tier": "B audible",
+     "verdict": "candidate effect",
+     "found_in": "residual",
+     "clap_top3": [
+      "ding",
+      "chime",
+      "notification"
+     ],
+     "label_top1_ok": false,
+     "label_top3_ok": false
+    },
+    {
+     "kind": "ding",
+     "onset": 52.18,
+     "length": 1.2,
+     "level_vs_voice_db": -10.0,
+     "found": true,
+     "baseline_event_there": false,
+     "level_gain_over_baseline_db": null,
+     "true_hit": true,
+     "event_id": 60,
+     "event_onset": 52.152,
+     "onset_error_s": -0.028,
+     "measured_vs_voice_db": -8.1,
+     "tier": "A clear",
+     "verdict": "candidate effect",
+     "found_in": "residual",
+     "clap_top3": [
+      "chime",
+      "ding",
+      "notification"
+     ],
+     "label_top1_ok": true,
+     "label_top3_ok": true
+    },
+    {
+     "kind": "ticks",
+     "onset": 58.08,
+     "length": 1.6,
+     "level_vs_voice_db": -10.0,
+     "found": true,
+     "baseline_event_there": true,
+     "level_gain_over_baseline_db": 0.1,
+     "true_hit": false,
+     "event_id": 68,
+     "event_onset": 58.073,
+     "onset_error_s": -0.007,
+     "measured_vs_voice_db": -16.7,
+     "tier": "B audible",
+     "verdict": "candidate effect",
+     "found_in": "residual",
+     "clap_top3": [
+      "piano music",
+      "laugh",
+      "music"
+     ],
+     "label_top1_ok": false,
+     "label_top3_ok": false
+    },
+    {
+     "kind": "sparkle",
+     "onset": 63.98,
+     "length": 0.8,
+     "level_vs_voice_db": -10.0,
+     "found": true,
+     "baseline_event_there": true,
+     "level_gain_over_baseline_db": 9.8,
+     "true_hit": true,
+     "event_id": 77,
+     "event_onset": 64.029,
+     "onset_error_s": 0.049,
+     "measured_vs_voice_db": -10.7,
+     "tier": "B audible",
+     "verdict": "candidate effect",
+     "found_in": "residual",
+     "clap_top3": [
+      "chime",
+      "magic sparkle",
+      "notification"
+     ],
+     "label_top1_ok": true,
+     "label_top3_ok": true
+    },
+    {
+     "kind": "riser",
+     "onset": 69.88,
+     "length": 1.5,
+     "level_vs_voice_db": -10.0,
+     "found": true,
+     "baseline_event_there": false,
+     "level_gain_over_baseline_db": null,
+     "true_hit": true,
+     "event_id": 87,
+     "event_onset": 70.043,
+     "onset_error_s": 0.163,
+     "measured_vs_voice_db": -17.4,
+     "tier": "B audible",
+     "verdict": "candidate effect",
+     "found_in": "residual",
+     "clap_top3": [
+      "ding",
+      "cartoon boing",
+      "notification"
+     ],
+     "label_top1_ok": false,
+     "label_top3_ok": false
+    },
+    {
+     "kind": "pop",
+     "onset": 75.77,
+     "length": 0.04,
+     "level_vs_voice_db": -10.0,
+     "found": true,
+     "baseline_event_there": true,
+     "level_gain_over_baseline_db": 0.1,
+     "true_hit": false,
+     "event_id": 93,
+     "event_onset": 75.894,
+     "onset_error_s": 0.124,
+     "measured_vs_voice_db": -23.9,
+     "tier": "B audible",
+     "verdict": "music (same pattern in the music track)",
+     "found_in": "word gaps",
+     "clap_top3": [
+      "notification",
+      "glitch",
+      "piano music"
+     ],
+     "label_top1_ok": false,
+     "label_top3_ok": false
+    },
+    {
+     "kind": "whoosh",
+     "onset": 81.67,
+     "length": 0.6,
+     "level_vs_voice_db": -10.0,
+     "found": true,
+     "baseline_event_there": true,
+     "level_gain_over_baseline_db": 1.5,
+     "true_hit": false,
+     "event_id": 100,
+     "event_onset": 81.56,
+     "onset_error_s": -0.11,
+     "measured_vs_voice_db": -15.5,
+     "tier": "B audible",
+     "verdict": "candidate effect",
+     "found_in": "residual",
+     "clap_top3": [
+      "laugh",
+      "notification",
+      "ding"
+     ],
+     "label_top1_ok": false,
+     "label_top3_ok": false
+    },
+    {
+     "kind": "thud",
+     "onset": 87.57,
+     "length": 0.3,
+     "level_vs_voice_db": -10.0,
+     "found": false
+    },
+    {
+     "kind": "glide",
+     "onset": 93.47,
+     "length": 0.35,
+     "level_vs_voice_db": -10.0,
+     "found": true,
+     "baseline_event_there": true,
+     "level_gain_over_baseline_db": -1.3,
+     "true_hit": false,
+     "event_id": 119,
+     "event_onset": 92.752,
+     "onset_error_s": -0.718,
+     "measured_vs_voice_db": -15.3,
+     "tier": "B audible",
+     "verdict": "candidate effect",
+     "found_in": "residual",
+     "clap_top3": [
+      "chime",
+      "music",
+      "piano music"
+     ],
+     "label_top1_ok": false,
+     "label_top3_ok": false
+    }
+   ]
+  },
+  "m20-default": {
+   "level_vs_voice_db": -20.0,
+   "music_model": "self-bed (the loop's own repeats; 92% of frames, REPET-SIM elsewhere)",
+   "stems": "htdemucs (vocals vs drums+bass+other), run here",
+   "n_injected": 16,
+   "found": 8,
+   "true_hits_vs_baseline": 1,
+   "found_within_0.15s": 4,
+   "found_as_candidate": 7,
+   "label_top1_ok": 1,
+   "label_top3_ok": 1,
+   "label_top3_ok_on_true_hits": 0,
+   "other_events": 112,
+   "rows": [
+    {
+     "kind": "pop",
+     "onset": 5.0,
+     "length": 0.04,
+     "level_vs_voice_db": -20.0,
+     "found": false
+    },
+    {
+     "kind": "whoosh",
+     "onset": 10.9,
+     "length": 0.6,
+     "level_vs_voice_db": -20.0,
+     "found": true,
+     "baseline_event_there": true,
+     "level_gain_over_baseline_db": -0.1,
+     "true_hit": false,
+     "event_id": 13,
+     "event_onset": 11.099,
+     "onset_error_s": 0.199,
+     "measured_vs_voice_db": -18.6,
+     "tier": "C faint",
+     "verdict": "candidate effect",
+     "found_in": "residual",
+     "clap_top3": [
+      "glitch",
+      "record scratch",
+      "music"
+     ],
+     "label_top1_ok": false,
+     "label_top3_ok": false
+    },
+    {
+     "kind": "thud",
+     "onset": 16.8,
+     "length": 0.3,
+     "level_vs_voice_db": -20.0,
+     "found": true,
+     "baseline_event_there": true,
+     "level_gain_over_baseline_db": 3.7,
+     "true_hit": false,
+     "event_id": 19,
+     "event_onset": 16.834,
+     "onset_error_s": 0.034,
+     "measured_vs_voice_db": -17.7,
+     "tier": "C faint",
+     "verdict": "candidate effect",
+     "found_in": "residual",
+     "clap_top3": [
+      "notification",
+      "cartoon boing",
+      "beep"
+     ],
+     "label_top1_ok": false,
+     "label_top3_ok": false
+    },
+    {
+     "kind": "glide",
+     "onset": 22.69,
+     "length": 0.35,
+     "level_vs_voice_db": -20.0,
+     "found": false
+    },
+    {
+     "kind": "ding",
+     "onset": 28.59,
+     "length": 1.2,
+     "level_vs_voice_db": -20.0,
+     "found": true,
+     "baseline_event_there": true,
+     "level_gain_over_baseline_db": 0.0,
+     "true_hit": false,
+     "event_id": 34,
+     "event_onset": 28.816,
+     "onset_error_s": 0.226,
+     "measured_vs_voice_db": -8.6,
+     "tier": "B audible",
+     "verdict": "candidate effect",
+     "found_in": "residual",
+     "clap_top3": [
+      "ding",
+      "chime",
+      "music"
+     ],
+     "label_top1_ok": true,
+     "label_top3_ok": true
+    },
+    {
+     "kind": "ticks",
+     "onset": 34.49,
+     "length": 1.6,
+     "level_vs_voice_db": -20.0,
+     "found": false
+    },
+    {
+     "kind": "sparkle",
+     "onset": 40.39,
+     "length": 0.8,
+     "level_vs_voice_db": -20.0,
+     "found": false
+    },
+    {
+     "kind": "riser",
+     "onset": 46.28,
+     "length": 1.5,
+     "level_vs_voice_db": -20.0,
+     "found": false
+    },
+    {
+     "kind": "ding",
+     "onset": 52.18,
+     "length": 1.2,
+     "level_vs_voice_db": -20.0,
+     "found": false
+    },
+    {
+     "kind": "ticks",
+     "onset": 58.08,
+     "length": 1.6,
+     "level_vs_voice_db": -20.0,
+     "found": true,
+     "baseline_event_there": true,
+     "level_gain_over_baseline_db": 0.0,
+     "true_hit": false,
+     "event_id": 67,
+     "event_onset": 58.073,
+     "onset_error_s": -0.007,
+     "measured_vs_voice_db": -16.8,
+     "tier": "B audible",
+     "verdict": "candidate effect",
+     "found_in": "residual",
+     "clap_top3": [
+      "piano music",
+      "music",
+      "laugh"
+     ],
+     "label_top1_ok": false,
+     "label_top3_ok": false
+    },
+    {
+     "kind": "sparkle",
+     "onset": 63.98,
+     "length": 0.8,
+     "level_vs_voice_db": -20.0,
+     "found": false
+    },
+    {
+     "kind": "riser",
+     "onset": 69.88,
+     "length": 1.5,
+     "level_vs_voice_db": -20.0,
+     "found": false
+    },
+    {
+     "kind": "pop",
+     "onset": 75.77,
+     "length": 0.04,
+     "level_vs_voice_db": -20.0,
+     "found": true,
+     "baseline_event_there": true,
+     "level_gain_over_baseline_db": 0.0,
+     "true_hit": false,
+     "event_id": 90,
+     "event_onset": 75.894,
+     "onset_error_s": 0.124,
+     "measured_vs_voice_db": -24.0,
+     "tier": "B audible",
+     "verdict": "music (same pattern in the music track)",
+     "found_in": "word gaps",
+     "clap_top3": [
+      "notification",
+      "glitch",
+      "piano music"
+     ],
+     "label_top1_ok": false,
+     "label_top3_ok": false
+    },
+    {
+     "kind": "whoosh",
+     "onset": 81.67,
+     "length": 0.6,
+     "level_vs_voice_db": -20.0,
+     "found": true,
+     "baseline_event_there": true,
+     "level_gain_over_baseline_db": 0.5,
+     "true_hit": false,
+     "event_id": 97,
+     "event_onset": 81.723,
+     "onset_error_s": 0.053,
+     "measured_vs_voice_db": -17.3,
+     "tier": "B audible",
+     "verdict": "candidate effect",
+     "found_in": "residual",
+     "clap_top3": [
+      "notification",
+      "music",
+      "ding"
+     ],
+     "label_top1_ok": false,
+     "label_top3_ok": false
+    },
+    {
+     "kind": "thud",
+     "onset": 87.57,
+     "length": 0.3,
+     "level_vs_voice_db": -20.0,
+     "found": true,
+     "baseline_event_there": false,
+     "level_gain_over_baseline_db": null,
+     "true_hit": true,
+     "event_id": 108,
+     "event_onset": 87.365,
+     "onset_error_s": -0.205,
+     "measured_vs_voice_db": -9.6,
+     "tier": "C faint",
+     "verdict": "candidate effect",
+     "found_in": "residual",
+     "clap_top3": [
+      "ding",
+      "notification",
+      "cartoon boing"
+     ],
+     "label_top1_ok": false,
+     "label_top3_ok": false
+    },
+    {
+     "kind": "glide",
+     "onset": 93.47,
+     "length": 0.35,
+     "level_vs_voice_db": -20.0,
+     "found": true,
+     "baseline_event_there": true,
+     "level_gain_over_baseline_db": -1.5,
+     "true_hit": false,
+     "event_id": 119,
+     "event_onset": 93.17,
+     "onset_error_s": -0.3,
+     "measured_vs_voice_db": -14.3,
+     "tier": "C faint",
+     "verdict": "candidate effect",
+     "found_in": "residual",
+     "clap_top3": [
+      "chime",
+      "notification",
+      "ding"
+     ],
+     "label_top1_ok": false,
+     "label_top3_ok": false
+    }
+   ]
+  }
+ },
+ "injection_earlier_unseeded_m10_bed_true_hits": 7,
+ "self_bed_search_film": {
+  "seconds": 28.8,
+  "windows": [
+   650,
+   650
+  ],
+  "same_copy_count": 650,
+  "share_2plus": [
+   0.417,
+   0.417
+  ],
+  "ref_positions_found": [
+   799,
+   815
+  ],
+  "extra_copies_in_new": 0
+ },
+ "numbers_also_in_validation_md": {
+  "note": "Figures copied here from references/validation.md so the README's JSON pointer covers them. Source: the 7 Dec run scores.",
+  "false_effect_alarms_no_effects_in_reel": {
+   "reel_A_default": {"candidates": 81, "trusted": 0},
+   "reel_B_default": {"candidates": 76, "trusted": 0},
+   "reel_A_with_exact_music_bed": {"candidates": 8, "trusted": 3},
+   "music_stem_alone_default": {"candidates": 38, "trusted": 25}
+  },
+  "whisper_words_invented_over_music": {
+   "film_instrumental_intro": {"words": 76, "kept_old_rule": 76, "kept_new_rule": 10},
+   "instrumental_cue": {"words": 421, "kept_old_rule": 389, "kept_new_rule": 0},
+   "song_with_vocals": {"words": 174, "kept_old_rule": 168, "kept_new_rule": 96}
+  },
+  "music_under_voice_db_vs_true_stems": {
+   "reel_A": {"skill": 10.1, "true_stems": 9.2},
+   "reel_B": {"skill": 11.8, "true_stems": 11.2}
+  },
+  "silent_stretches_in_truth": {"total": 9, "files": 6}
+ }
+}

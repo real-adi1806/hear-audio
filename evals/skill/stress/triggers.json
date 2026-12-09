@@ -1,0 +1,11 @@
+{
+  "files": {"reel.mp4": "t04-ding-and-ask/bench_reel.mp4", "clip.mp4": "t01-music-vs-voice/garden_promo.mp4", "talk.wav": "t03-left-only/episode_draft.wav"},
+  "queries": [
+    {"id": "p1-pace-pauses", "should_trigger": true, "prompt": "I'm trying to copy the delivery of reel.mp4. How fast does the narrator talk, and where are the pauses?"},
+    {"id": "p2-music-too-loud", "should_trigger": true, "prompt": "Is the background music in clip.mp4 too loud under the voice? Give me a number."},
+    {"id": "p3-transcript-times", "should_trigger": true, "prompt": "Can you get me a word by word transcript of talk.wav with the time of every word?"},
+    {"id": "n1-linked-list", "should_trigger": false, "prompt": "Write a Python function that reverses a singly linked list in place, with a short docstring."},
+    {"id": "n2-gif", "should_trigger": false, "prompt": "Turn the first five seconds of reel.mp4 into a looping gif at 10 frames per second, 320 pixels wide."},
+    {"id": "n3-lufs-concept", "should_trigger": false, "prompt": "In two sentences, what does LUFS stand for and why do streaming platforms normalise to it?"}
+  ]
+}

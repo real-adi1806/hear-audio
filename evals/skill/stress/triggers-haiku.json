@@ -1,0 +1,62 @@
+[
+ {
+  "id": "p1-pace-pauses",
+  "model": "claude-haiku-5-5",
+  "should_trigger": true,
+  "skill_tool": true,
+  "read_skill_md": false,
+  "triggered": true,
+  "correct": true,
+  "cost_usd": 0.00545179
+ },
+ {
+  "id": "p2-music-too-loud",
+  "model": "claude-haiku-5-5",
+  "should_trigger": true,
+  "skill_tool": true,
+  "read_skill_md": false,
+  "triggered": true,
+  "correct": true,
+  "cost_usd": 0.0052552399999999996
+ },
+ {
+  "id": "p3-transcript-times",
+  "model": "claude-haiku-5-5",
+  "should_trigger": true,
+  "skill_tool": true,
+  "read_skill_md": false,
+  "triggered": true,
+  "correct": true,
+  "cost_usd": 0.00612087
+ },
+ {
+  "id": "n1-linked-list",
+  "model": "claude-haiku-5-5",
+  "should_trigger": false,
+  "skill_tool": false,
+  "read_skill_md": false,
+  "triggered": false,
+  "correct": true,
+  "cost_usd": 0.0018771500000000002
+ },
+ {
+  "id": "n2-gif",
+  "model": "claude-haiku-5-5",
+  "should_trigger": false,
+  "skill_tool": false,
+  "read_skill_md": false,
+  "triggered": false,
+  "correct": true,
+  "cost_usd": 0.00284811
+ },
+ {
+  "id": "n3-lufs-concept",
+  "model": "claude-haiku-5-5",
+  "should_trigger": false,
+  "skill_tool": false,
+  "read_skill_md": false,
+  "triggered": false,
+  "correct": true,
+  "cost_usd": 0.00179925
+ }
+]

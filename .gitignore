@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.DS_Store
+.pytest_cache/
+.venv/
+venv/
+env/
+*.egg-info/
+.env
+# outputs of a run (the README example writes to reel-hearing/)
+*-hearing/
+hear-out*/
+# raw session logs and answers from the stress test: they hold the author's local paths, so they stay
+# on disk and are not published (RESULTS.md, summary.txt and the graders are)
+evals/skill/stress/runs/

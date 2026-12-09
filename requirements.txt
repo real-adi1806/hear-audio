@@ -1,0 +1,12 @@
+# The tested versions. scripts/pyenv installs exactly these into a throwaway uv environment, so you do
+# not need to install anything by hand. This file is for people who prefer their own environment.
+# Python 3.12, macOS on Apple Silicon (mlx-whisper needs Apple's MLX). ffmpeg and ffprobe on PATH.
+numpy==2.5.5
+scipy==1.18.1
+soundfile==0.14.0
+matplotlib==3.11.2
+librosa==1.0.1
+torch==2.15.0
+transformers==5.26.0
+mlx-whisper==0.4.3
+demucs==4.1.0

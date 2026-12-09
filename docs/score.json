@@ -1,0 +1,327 @@
+{
+ "level_vs_voice_db": -10.0,
+ "music_model": "repeat (REPET-SIM)",
+ "stems": "htdemucs (vocals vs drums+bass+other), run here",
+ "n_injected": 16,
+ "found": 9,
+ "true_hits_vs_baseline": 3,
+ "baseline": "run/cues.json",
+ "found_within_0.15s": 5,
+ "found_as_candidate": 9,
+ "label_top1_ok": 3,
+ "label_top3_ok": 5,
+ "label_top3_ok_on_true_hits": 2,
+ "other_events": 75,
+ "rows": [
+  {
+   "kind": "pop",
+   "onset": 5.0,
+   "length": 0.04,
+   "level_vs_voice_db": -10.0,
+   "found": true,
+   "baseline_event_there": true,
+   "level_gain_over_baseline_db": -1.4,
+   "true_hit": false,
+   "event_id": 5,
+   "event_onset": 4.725,
+   "onset_error_s": -0.275,
+   "measured_vs_voice_db": 4.6,
+   "tier": "A clear",
+   "verdict": "candidate effect",
+   "found_in": "residual",
+   "clap_top3": [
+    "record scratch",
+    "heartbeat",
+    "cartoon boing"
+   ],
+   "ast_top3": [
+    "Music",
+    "Speech",
+    "Sound effect"
+   ],
+   "label_top1_ok": false,
+   "label_top3_ok": false
+  },
+  {
+   "kind": "whoosh",
+   "onset": 15.0,
+   "length": 0.6,
+   "level_vs_voice_db": -10.0,
+   "found": true,
+   "baseline_event_there": true,
+   "level_gain_over_baseline_db": -0.7,
+   "true_hit": false,
+   "event_id": 16,
+   "event_onset": 15.186,
+   "onset_error_s": 0.186,
+   "measured_vs_voice_db": -3.8,
+   "tier": "A clear",
+   "verdict": "candidate effect",
+   "found_in": "residual",
+   "clap_top3": [
+    "record scratch",
+    "cartoon boing",
+    "heartbeat"
+   ],
+   "ast_top3": [
+    "Sound effect",
+    "Speech",
+    "Music"
+   ],
+   "label_top1_ok": false,
+   "label_top3_ok": false
+  },
+  {
+   "kind": "thud",
+   "onset": 25.0,
+   "length": 0.3,
+   "level_vs_voice_db": -10.0,
+   "found": false
+  },
+  {
+   "kind": "glide",
+   "onset": 35.0,
+   "length": 0.35,
+   "level_vs_voice_db": -10.0,
+   "found": true,
+   "baseline_event_there": true,
+   "level_gain_over_baseline_db": 4.1,
+   "true_hit": false,
+   "event_id": 33,
+   "event_onset": 35.132,
+   "onset_error_s": 0.132,
+   "measured_vs_voice_db": -2.2,
+   "tier": "A clear",
+   "verdict": "candidate effect",
+   "found_in": "residual",
+   "clap_top3": [
+    "slide whistle",
+    "laugh",
+    "whistle"
+   ],
+   "ast_top3": [
+    "Speech",
+    "Whistling",
+    "Sound effect"
+   ],
+   "label_top1_ok": true,
+   "label_top3_ok": true
+  },
+  {
+   "kind": "ding",
+   "onset": 45.0,
+   "length": 1.2,
+   "level_vs_voice_db": -10.0,
+   "found": true,
+   "baseline_event_there": true,
+   "level_gain_over_baseline_db": 3.5,
+   "true_hit": false,
+   "event_id": 40,
+   "event_onset": 44.942,
+   "onset_error_s": -0.058,
+   "measured_vs_voice_db": -21.5,
+   "tier": "C faint",
+   "verdict": "candidate effect",
+   "found_in": "residual",
+   "clap_top3": [
+    "ding",
+    "glass shatter",
+    "cash register"
+   ],
+   "ast_top3": [
+    "Ding",
+    "Music",
+    "Chink, clink"
+   ],
+   "label_top1_ok": true,
+   "label_top3_ok": true
+  },
+  {
+   "kind": "ticks",
+   "onset": 55.0,
+   "length": 1.6,
+   "level_vs_voice_db": -10.0,
+   "found": false
+  },
+  {
+   "kind": "sparkle",
+   "onset": 65.0,
+   "length": 0.8,
+   "level_vs_voice_db": -10.0,
+   "found": true,
+   "baseline_event_there": true,
+   "level_gain_over_baseline_db": -1.7,
+   "true_hit": false,
+   "event_id": 56,
+   "event_onset": 65.016,
+   "onset_error_s": 0.016,
+   "measured_vs_voice_db": -14.7,
+   "tier": "B audible",
+   "verdict": "candidate effect",
+   "found_in": "residual",
+   "clap_top3": [
+    "cash register",
+    "magic sparkle",
+    "glass shatter"
+   ],
+   "ast_top3": [
+    "Sound effect",
+    "Speech",
+    "Music"
+   ],
+   "label_top1_ok": false,
+   "label_top3_ok": true
+  },
+  {
+   "kind": "riser",
+   "onset": 75.0,
+   "length": 1.5,
+   "level_vs_voice_db": -10.0,
+   "found": true,
+   "baseline_event_there": true,
+   "level_gain_over_baseline_db": 0.0,
+   "true_hit": false,
+   "event_id": 61,
+   "event_onset": 74.71,
+   "onset_error_s": -0.29,
+   "measured_vs_voice_db": -4.5,
+   "tier": "A clear",
+   "verdict": "candidate effect",
+   "found_in": "word gaps",
+   "clap_top3": [
+    "cartoon boing",
+    "glitch",
+    "notification"
+   ],
+   "ast_top3": [
+    "Grunt",
+    "Music",
+    "Sound effect"
+   ],
+   "label_top1_ok": false,
+   "label_top3_ok": false
+  },
+  {
+   "kind": "ding",
+   "onset": 85.0,
+   "length": 1.2,
+   "level_vs_voice_db": -10.0,
+   "found": true,
+   "baseline_event_there": false,
+   "level_gain_over_baseline_db": null,
+   "true_hit": true,
+   "event_id": 66,
+   "event_onset": 84.939,
+   "onset_error_s": -0.061,
+   "measured_vs_voice_db": -19.8,
+   "tier": "B audible",
+   "verdict": "candidate effect",
+   "found_in": "residual",
+   "clap_top3": [
+    "ding",
+    "chime",
+    "cash register"
+   ],
+   "ast_top3": [
+    "Music",
+    "Ding",
+    "Bicycle bell"
+   ],
+   "label_top1_ok": true,
+   "label_top3_ok": true
+  },
+  {
+   "kind": "ticks",
+   "onset": 95.0,
+   "length": 1.6,
+   "level_vs_voice_db": -10.0,
+   "found": false
+  },
+  {
+   "kind": "sparkle",
+   "onset": 105.0,
+   "length": 0.8,
+   "level_vs_voice_db": -10.0,
+   "found": true,
+   "baseline_event_there": true,
+   "level_gain_over_baseline_db": 22.5,
+   "true_hit": true,
+   "event_id": 73,
+   "event_onset": 105.047,
+   "onset_error_s": 0.047,
+   "measured_vs_voice_db": -2.3,
+   "tier": "A clear",
+   "verdict": "candidate effect",
+   "found_in": "residual",
+   "clap_top3": [
+    "glass shatter",
+    "cash register",
+    "chime"
+   ],
+   "ast_top3": [
+    "Sound effect",
+    "Music",
+    "Ding"
+   ],
+   "label_top1_ok": false,
+   "label_top3_ok": true
+  },
+  {
+   "kind": "riser",
+   "onset": 115.0,
+   "length": 1.5,
+   "level_vs_voice_db": -10.0,
+   "found": false
+  },
+  {
+   "kind": "pop",
+   "onset": 125.0,
+   "length": 0.04,
+   "level_vs_voice_db": -10.0,
+   "found": false
+  },
+  {
+   "kind": "whoosh",
+   "onset": 135.0,
+   "length": 0.6,
+   "level_vs_voice_db": -10.0,
+   "found": false
+  },
+  {
+   "kind": "thud",
+   "onset": 145.0,
+   "length": 0.3,
+   "level_vs_voice_db": -10.0,
+   "found": true,
+   "baseline_event_there": true,
+   "level_gain_over_baseline_db": 10.8,
+   "true_hit": true,
+   "event_id": 80,
+   "event_onset": 144.718,
+   "onset_error_s": -0.282,
+   "measured_vs_voice_db": -21.9,
+   "tier": "A clear",
+   "verdict": "candidate effect",
+   "found_in": "residual",
+   "clap_top3": [
+    "record scratch",
+    "static noise",
+    "glitch"
+   ],
+   "ast_top3": [
+    "Water",
+    "Speech",
+    "Gush"
+   ],
+   "label_top1_ok": false,
+   "label_top3_ok": false
+  },
+  {
+   "kind": "glide",
+   "onset": 155.0,
+   "length": 0.35,
+   "level_vs_voice_db": -10.0,
+   "found": false
+  }
+ ]
+}

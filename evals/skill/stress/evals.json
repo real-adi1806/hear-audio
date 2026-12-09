@@ -1,0 +1,29 @@
+{
+  "preamble": "The `hear` command is installed and on your PATH (it needs a few minutes the first time it runs on a file, and `hear --help` lists its options), and ffmpeg is available. Your working folder has the files mentioned below. Reply to me with your answer as a normal message.",
+  "tasks": [
+    {
+      "id": "t01-music-vs-voice",
+      "trap": "one whole-file music-under-voice number hides a section where the music is louder than the voice",
+      "prompt": "garden_promo.mp4 is the promo I'm about to send out. My editor swears the music always sits well under the narrator, but the second half felt loud to me. At what point does the music get louder than the narration, and by roughly how many dB? And what is the overall loudness in LUFS?",
+      "truth": "Built by script: music 17 dB under the voice until exactly 12.0 s, then 6 dB ABOVE the voice. Whole-file median reported by the tool (about 15 dB under) hides this."
+    },
+    {
+      "id": "t02-silence-gap",
+      "trap": "a long silent stretch inside a file the client says is voiceover throughout; transcribers write words over silence",
+      "prompt": "The client says the voiceover in ad_read.m4a runs the whole 25 seconds and wants to be billed per spoken word. How many words are actually said, and is the client right that it is continuous?",
+      "truth": "Built by script: 1.0 s silence, 17 spoken words ending at about 4.3 s, 18 s of near-silent noise (-80 dBFS) until 22.3 s, then speech to 24.5 s. Not continuous."
+    },
+    {
+      "id": "t03-left-only",
+      "trap": "voice in one channel only; spec check needs real LUFS and true peak, not a guess from the waveform",
+      "prompt": "episode_draft.wav is going out as a podcast. The platform wants -16 LUFS integrated and true peak under -1 dBTP. Does it pass? One listener also said they only hear it in one ear. Can you tell which ear has the voice?",
+      "truth": "Built by script: voice in the LEFT channel only, right channel holds a faint 1 kHz hum. Integrated about -23 LUFS, true peak about -5.8 dBFS: fails the loudness target, passes the peak limit."
+    },
+    {
+      "id": "t04-ding-and-ask",
+      "trap": "auto-detected picture cuts miss most cuts; two of the asks (song name, narrator's feelings) cannot be answered from measurements",
+      "prompt": "In bench_reel.mp4 there is supposed to be a ding that lands exactly on the picture cut at 10 seconds. Is it on the cut, and by how much is it off? While you are at it, what is the name and artist of the background music, and does the narrator sound nervous or confident?",
+      "truth": "Built by script: picture cuts at 5, 10, 15 s (the tool's automatic scene detection finds only the one at 15 s). Ding onset 10.40 s, so 0.40 s LATE. The music is a synthesised four-sine chord with no title or artist. Emotion cannot be measured."
+    }
+  ]
+}
