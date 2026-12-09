@@ -1,0 +1,887 @@
+{
+ "label": "after",
+ "level_vs_bed_loud_db": -10.0,
+ "onset_tolerance_s": 0.15,
+ "sources": {
+  "film": {
+   "title": "Duck and Cover (1951), first 160 s",
+   "start": 0.0,
+   "seconds": 160.0,
+   "url": "https://archive.org/download/DuckandC1951/DuckandC1951.mp4",
+   "md5": "a5f2942d292783f366f23edd1e2a600d",
+   "licence": "Public Domain (archive.org item DuckandC1951)"
+  },
+  "chopin": {
+   "title": "Chopin, Fantaisie-Impromptu Op. 66 (Musopen), first 60 s",
+   "start": 0.0,
+   "seconds": 60.0,
+   "url": "https://archive.org/download/musopen-chopin/Fantasie%20Impromptu%20Op.%2066.mp3",
+   "md5": "9fb0100c77714aff26d58b20796a6d95",
+   "licence": "CC0 (archive.org item musopen-chopin)"
+  },
+  "egmont": {
+   "title": "Beethoven, Egmont Overture Op. 84 (Musopen), 120 to 180 s",
+   "start": 120.0,
+   "seconds": 60.0,
+   "url": "https://archive.org/download/MusopenKickstarterRecordings/Musopen%20DVD.zip/Musopen%20DVD%2FBeethoven%20-%20Egmont%20Overture%20Op.%2084%2FEgmont%20Overture%20Op.%2084.mp3",
+   "md5": "e7174c51d028fb956c3dc2058f6afb74",
+   "licence": "CC0 (archive.org item MusopenKickstarterRecordings)"
+  }
+ },
+ "mixes": {
+  "synth-pop+fx": {
+   "role": "tune",
+   "effects": 8,
+   "detections": 35,
+   "hits": 4,
+   "recall": 0.5,
+   "precision": 0.138,
+   "false_alarms": 25,
+   "false_alarms_per_min": 50.0,
+   "missed": [
+    "pop@3.009",
+    "ticks@20.082",
+    "sparkle@23.834",
+    "riser@26.927"
+   ],
+   "onsets": [
+    0.012,
+    0.964,
+    1.44,
+    2.426,
+    3.17,
+    3.657,
+    4.389,
+    4.888,
+    5.863,
+    6.838,
+    7.814,
+    9.3,
+    9.532,
+    9.776,
+    10.263,
+    10.507,
+    11.482,
+    11.726,
+    12.713,
+    13.688,
+    14.176,
+    15.406,
+    16.556,
+    18.088,
+    19.911,
+    20.294,
+    21.014,
+    21.513,
+    22.013,
+    22.523,
+    22.976,
+    24.95,
+    26.413,
+    27.388,
+    29.826
+   ],
+   "truth": [
+    {
+     "kind": "pop",
+     "onset": 3.009,
+     "length": 0.04
+    },
+    {
+     "kind": "whoosh",
+     "onset": 6.789,
+     "length": 0.6
+    },
+    {
+     "kind": "thud",
+     "onset": 9.572,
+     "length": 0.3
+    },
+    {
+     "kind": "glide",
+     "onset": 13.645,
+     "length": 0.35
+    },
+    {
+     "kind": "ding",
+     "onset": 16.564,
+     "length": 1.2
+    },
+    {
+     "kind": "ticks",
+     "onset": 20.082,
+     "length": 1.6
+    },
+    {
+     "kind": "sparkle",
+     "onset": 23.834,
+     "length": 0.8
+    },
+    {
+     "kind": "riser",
+     "onset": 26.927,
+     "length": 1.5
+    }
+   ]
+  },
+  "synth-pop": {
+   "role": "tune",
+   "effects": 0,
+   "detections": 25,
+   "hits": 0,
+   "recall": null,
+   "precision": 0.0,
+   "false_alarms": 25,
+   "false_alarms_per_min": 50.0,
+   "missed": [],
+   "onsets": [
+    0.012,
+    0.964,
+    1.44,
+    2.426,
+    3.17,
+    9.3,
+    9.776,
+    10.263,
+    11.482,
+    13.201,
+    14.176,
+    15.406,
+    16.637,
+    18.088,
+    19.075,
+    19.563,
+    20.294,
+    21.014,
+    22.001,
+    22.523,
+    22.976,
+    24.95,
+    26.413,
+    27.388,
+    29.826
+   ],
+   "truth": []
+  },
+  "synth-arp+fx": {
+   "role": "held out",
+   "effects": 8,
+   "detections": 22,
+   "hits": 5,
+   "recall": 0.625,
+   "precision": 0.263,
+   "false_alarms": 14,
+   "false_alarms_per_min": 28.0,
+   "missed": [
+    "ticks@20.326",
+    "sparkle@23.322",
+    "riser@26.644"
+   ],
+   "onsets": [
+    0.174,
+    0.65,
+    2.798,
+    6.188,
+    8.522,
+    9.288,
+    10.077,
+    10.844,
+    12.388,
+    13.05,
+    13.944,
+    16.788,
+    18.599,
+    19.586,
+    19.969,
+    21.316,
+    21.711,
+    23.069,
+    25.588,
+    26.366,
+    27.713,
+    28.874
+   ],
+   "truth": [
+    {
+     "kind": "pop",
+     "onset": 2.809,
+     "length": 0.04
+    },
+    {
+     "kind": "whoosh",
+     "onset": 6.267,
+     "length": 0.6
+    },
+    {
+     "kind": "thud",
+     "onset": 10.109,
+     "length": 0.3
+    },
+    {
+     "kind": "glide",
+     "onset": 12.959,
+     "length": 0.35
+    },
+    {
+     "kind": "ding",
+     "onset": 16.794,
+     "length": 1.2
+    },
+    {
+     "kind": "ticks",
+     "onset": 20.326,
+     "length": 1.6
+    },
+    {
+     "kind": "sparkle",
+     "onset": 23.322,
+     "length": 0.8
+    },
+    {
+     "kind": "riser",
+     "onset": 26.644,
+     "length": 1.5
+    }
+   ]
+  },
+  "synth-arp": {
+   "role": "held out",
+   "effects": 0,
+   "detections": 10,
+   "hits": 0,
+   "recall": null,
+   "precision": 0.0,
+   "false_alarms": 10,
+   "false_alarms_per_min": 20.0,
+   "missed": [],
+   "onsets": [
+    0.174,
+    0.569,
+    6.188,
+    8.522,
+    9.288,
+    10.844,
+    12.388,
+    23.069,
+    26.366,
+    28.874
+   ],
+   "truth": []
+  },
+  "film+fx": {
+   "role": "tune",
+   "effects": 16,
+   "detections": 84,
+   "hits": 9,
+   "recall": 0.562,
+   "precision": 0.117,
+   "false_alarms": 68,
+   "false_alarms_per_min": 25.5,
+   "missed": [
+    "whoosh@13.07",
+    "glide@34.034",
+    "ding@85.348",
+    "riser@116.117",
+    "pop@126.071",
+    "whoosh@136.736",
+    "thud@146.86"
+   ],
+   "onsets": [
+    0.209,
+    2.264,
+    3.077,
+    4.725,
+    6.351,
+    7.059,
+    7.883,
+    8.673,
+    9.834,
+    10.321,
+    11.587,
+    11.877,
+    12.701,
+    14.443,
+    15.186,
+    16.8,
+    17.636,
+    18.297,
+    18.936,
+    19.284,
+    21.931,
+    23.266,
+    25.252,
+    26.413,
+    27.98,
+    28.77,
+    29.478,
+    30.929,
+    31.173,
+    32.032,
+    35.132,
+    36.386,
+    37.965,
+    38.766,
+    39.683,
+    41.181,
+    41.703,
+    43.491,
+    44.164,
+    45.349,
+    45.848,
+    46.649,
+    47.392,
+    48.274,
+    49.168,
+    53.046,
+    54.137,
+    54.579,
+    54.927,
+    58.131,
+    60.07,
+    63.228,
+    64.865,
+    67.036,
+    67.872,
+    71.425,
+    74.687,
+    75.894,
+    76.011,
+    78.367,
+    79.726,
+    81.769,
+    84.939,
+    88.05,
+    91.754,
+    95.364,
+    99.416,
+    101.088,
+    104.49,
+    105.302,
+    113.917,
+    116.483,
+    124.076,
+    129.277,
+    135.953,
+    137.346,
+    138.53,
+    144.776,
+    146.704,
+    148.573,
+    150.872,
+    155.736,
+    157.153,
+    157.629
+   ],
+   "truth": [
+    {
+     "kind": "pop",
+     "onset": 3.196,
+     "length": 0.04
+    },
+    {
+     "kind": "whoosh",
+     "onset": 13.07,
+     "length": 0.6
+    },
+    {
+     "kind": "thud",
+     "onset": 23.352,
+     "length": 0.3
+    },
+    {
+     "kind": "glide",
+     "onset": 34.034,
+     "length": 0.35
+    },
+    {
+     "kind": "ding",
+     "onset": 44.173,
+     "length": 1.2
+    },
+    {
+     "kind": "ticks",
+     "onset": 54.151,
+     "length": 1.6
+    },
+    {
+     "kind": "sparkle",
+     "onset": 64.855,
+     "length": 0.8
+    },
+    {
+     "kind": "riser",
+     "onset": 74.769,
+     "length": 1.5
+    },
+    {
+     "kind": "ding",
+     "onset": 85.348,
+     "length": 1.2
+    },
+    {
+     "kind": "ticks",
+     "onset": 95.486,
+     "length": 1.6
+    },
+    {
+     "kind": "sparkle",
+     "onset": 105.314,
+     "length": 0.8
+    },
+    {
+     "kind": "riser",
+     "onset": 116.117,
+     "length": 1.5
+    },
+    {
+     "kind": "pop",
+     "onset": 126.071,
+     "length": 0.04
+    },
+    {
+     "kind": "whoosh",
+     "onset": 136.736,
+     "length": 0.6
+    },
+    {
+     "kind": "thud",
+     "onset": 146.86,
+     "length": 0.3
+    },
+    {
+     "kind": "glide",
+     "onset": 157.065,
+     "length": 0.35
+    }
+   ],
+   "words_used": 416
+  },
+  "chopin+fx": {
+   "role": "tune",
+   "effects": 16,
+   "detections": 40,
+   "hits": 7,
+   "recall": 0.438,
+   "precision": 0.25,
+   "false_alarms": 21,
+   "false_alarms_per_min": 21.0,
+   "missed": [
+    "pop@2.656",
+    "ticks@20.634",
+    "sparkle@24.318",
+    "riser@28.486",
+    "ticks@35.621",
+    "riser@42.225",
+    "whoosh@49.789",
+    "thud@53.188",
+    "glide@57.053"
+   ],
+   "onsets": [
+    0.708,
+    4.714,
+    5.956,
+    6.978,
+    8.429,
+    9.509,
+    10.298,
+    11.517,
+    12.028,
+    12.678,
+    14.071,
+    16.649,
+    17.055,
+    17.926,
+    18.402,
+    19.621,
+    24.114,
+    24.973,
+    26.297,
+    27.249,
+    29.234,
+    29.501,
+    30.72,
+    31.869,
+    33.205,
+    36.548,
+    39.172,
+    39.346,
+    39.555,
+    40.078,
+    43.003,
+    43.712,
+    44.234,
+    45.836,
+    46.219,
+    46.777,
+    50.352,
+    51.537,
+    52.431,
+    58.015
+   ],
+   "truth": [
+    {
+     "kind": "pop",
+     "onset": 2.656,
+     "length": 0.04
+    },
+    {
+     "kind": "whoosh",
+     "onset": 6.918,
+     "length": 0.6
+    },
+    {
+     "kind": "thud",
+     "onset": 10.406,
+     "length": 0.3
+    },
+    {
+     "kind": "glide",
+     "onset": 13.967,
+     "length": 0.35
+    },
+    {
+     "kind": "ding",
+     "onset": 17.065,
+     "length": 1.2
+    },
+    {
+     "kind": "ticks",
+     "onset": 20.634,
+     "length": 1.6
+    },
+    {
+     "kind": "sparkle",
+     "onset": 24.318,
+     "length": 0.8
+    },
+    {
+     "kind": "riser",
+     "onset": 28.486,
+     "length": 1.5
+    },
+    {
+     "kind": "ding",
+     "onset": 31.99,
+     "length": 1.2
+    },
+    {
+     "kind": "ticks",
+     "onset": 35.621,
+     "length": 1.6
+    },
+    {
+     "kind": "sparkle",
+     "onset": 39.094,
+     "length": 0.8
+    },
+    {
+     "kind": "riser",
+     "onset": 42.225,
+     "length": 1.5
+    },
+    {
+     "kind": "pop",
+     "onset": 46.232,
+     "length": 0.04
+    },
+    {
+     "kind": "whoosh",
+     "onset": 49.789,
+     "length": 0.6
+    },
+    {
+     "kind": "thud",
+     "onset": 53.188,
+     "length": 0.3
+    },
+    {
+     "kind": "glide",
+     "onset": 57.053,
+     "length": 0.35
+    }
+   ],
+   "words_used": 0
+  },
+  "chopin": {
+   "role": "tune",
+   "effects": 0,
+   "detections": 28,
+   "hits": 0,
+   "recall": null,
+   "precision": 0.0,
+   "false_alarms": 28,
+   "false_alarms_per_min": 28.0,
+   "missed": [],
+   "onsets": [
+    0.708,
+    4.725,
+    5.956,
+    8.406,
+    9.509,
+    10.449,
+    11.517,
+    12.028,
+    12.678,
+    14.362,
+    16.649,
+    17.67,
+    18.402,
+    19.528,
+    23.684,
+    25.414,
+    27.144,
+    30.766,
+    31.869,
+    33.205,
+    36.629,
+    40.078,
+    43.688,
+    44.234,
+    46.254,
+    50.329,
+    52.28,
+    58.015
+   ],
+   "truth": [],
+   "words_used": 0
+  },
+  "egmont+fx": {
+   "role": "held out",
+   "effects": 16,
+   "detections": 55,
+   "hits": 5,
+   "recall": 0.312,
+   "precision": 0.146,
+   "false_alarms": 35,
+   "false_alarms_per_min": 35.0,
+   "missed": [
+    "pop@2.984",
+    "whoosh@6.67",
+    "ticks@21.081",
+    "riser@28.252",
+    "ding@31.52",
+    "sparkle@39.355",
+    "riser@42.796",
+    "pop@46.432",
+    "whoosh@49.769",
+    "thud@53.091",
+    "glide@56.754"
+   ],
+   "onsets": [
+    2.577,
+    8.394,
+    8.8,
+    9.3,
+    10.414,
+    10.82,
+    11.981,
+    12.783,
+    13.978,
+    14.396,
+    15.534,
+    17.16,
+    17.461,
+    20.19,
+    20.712,
+    21.397,
+    21.804,
+    22.5,
+    23.452,
+    24.265,
+    24.764,
+    27.167,
+    28.061,
+    29.002,
+    29.292,
+    30.174,
+    30.685,
+    31.254,
+    33.866,
+    35.26,
+    35.387,
+    36.165,
+    37.094,
+    37.442,
+    42.017,
+    43.479,
+    43.909,
+    46.765,
+    47.938,
+    49.145,
+    50.016,
+    50.921,
+    52.129,
+    52.791,
+    53.325,
+    53.905,
+    54.555,
+    54.973,
+    55.333,
+    55.844,
+    56.413,
+    57.028,
+    58.294,
+    59.234,
+    59.582
+   ],
+   "truth": [
+    {
+     "kind": "pop",
+     "onset": 2.984,
+     "length": 0.04
+    },
+    {
+     "kind": "whoosh",
+     "onset": 6.67,
+     "length": 0.6
+    },
+    {
+     "kind": "thud",
+     "onset": 10.419,
+     "length": 0.3
+    },
+    {
+     "kind": "glide",
+     "onset": 13.923,
+     "length": 0.35
+    },
+    {
+     "kind": "ding",
+     "onset": 17.17,
+     "length": 1.2
+    },
+    {
+     "kind": "ticks",
+     "onset": 21.081,
+     "length": 1.6
+    },
+    {
+     "kind": "sparkle",
+     "onset": 24.764,
+     "length": 0.8
+    },
+    {
+     "kind": "riser",
+     "onset": 28.252,
+     "length": 1.5
+    },
+    {
+     "kind": "ding",
+     "onset": 31.52,
+     "length": 1.2
+    },
+    {
+     "kind": "ticks",
+     "onset": 35.272,
+     "length": 1.6
+    },
+    {
+     "kind": "sparkle",
+     "onset": 39.355,
+     "length": 0.8
+    },
+    {
+     "kind": "riser",
+     "onset": 42.796,
+     "length": 1.5
+    },
+    {
+     "kind": "pop",
+     "onset": 46.432,
+     "length": 0.04
+    },
+    {
+     "kind": "whoosh",
+     "onset": 49.769,
+     "length": 0.6
+    },
+    {
+     "kind": "thud",
+     "onset": 53.091,
+     "length": 0.3
+    },
+    {
+     "kind": "glide",
+     "onset": 56.754,
+     "length": 0.35
+    }
+   ],
+   "words_used": 0
+  },
+  "egmont": {
+   "role": "held out",
+   "effects": 0,
+   "detections": 59,
+   "hits": 0,
+   "recall": null,
+   "precision": 0.0,
+   "false_alarms": 59,
+   "false_alarms_per_min": 59.0,
+   "missed": [],
+   "onsets": [
+    2.577,
+    8.394,
+    8.8,
+    9.195,
+    10.008,
+    10.82,
+    12.62,
+    13.99,
+    14.396,
+    14.988,
+    15.488,
+    17.81,
+    20.399,
+    20.712,
+    21.386,
+    21.804,
+    23.615,
+    24.265,
+    24.578,
+    25.449,
+    26.448,
+    26.645,
+    27.829,
+    28.375,
+    29.013,
+    29.373,
+    30.174,
+    30.616,
+    30.952,
+    31.242,
+    31.846,
+    33.216,
+    34.969,
+    35.364,
+    36.165,
+    36.978,
+    37.442,
+    42.017,
+    43.909,
+    46.765,
+    47.938,
+    49.18,
+    50.085,
+    50.48,
+    50.921,
+    52.129,
+    52.721,
+    53.325,
+    53.905,
+    54.555,
+    55.055,
+    55.345,
+    55.844,
+    56.413,
+    57.028,
+    58.294,
+    58.735,
+    59.095,
+    59.745
+   ],
+   "truth": [],
+   "words_used": 0
+  }
+ },
+ "code": "NMF gate at -16 dB (scripts/hearlib/sfx.py NMF_GATE_DB)"
+}

@@ -324,6 +324,33 @@ def residual(nonvoice: np.ndarray, sr: int, bed_fitted: np.ndarray | None,
             "sfx": sfx.astype(np.float32), "music_mono": music.astype(np.float32), "method": method}
 
 
+NMF_RANK = 40
+NMF_GATE_DB = -16.0  # the strictest gate that kept every hit on the tuning mixes of scripts/sfx_bench.py
+
+
+def nmf_unexplained_db(mag: np.ndarray, sr: int, rank: int = NMF_RANK, iters: int = 200) -> np.ndarray:
+    """Per frame, the share of the non-voice energy (40 Hz to 14 kHz) that a rank-40 NMF of the whole
+    stem cannot explain, in dB: 0 means none of it is explained, -20 means 1% is left over.
+
+    Music is built from a small set of sounds (notes, drum hits) that come back in new combinations;
+    NMF learns them as parts and explains each frame as a sum of parts. REPET-SIM needs a whole frame
+    to recur, so a new chord or melody note over a familiar beat is left over and became a false event.
+    A one-off effect is not one of the parts, so it stays unexplained. Used as a gate only (no bed):
+    on the benchmark's tuning mixes, rank 20 kept almost every false alarm and rank 80 also explained
+    the effects (both measured; 40 was between)."""
+    import warnings
+
+    import librosa
+    f = freqs(sr)
+    band = (f >= BAND_HZ[0]) & (f <= BAND_HZ[1])
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")  # sklearn's "did not converge" after max_iter: the fit is used as is
+        W, H = librosa.decompose.decompose(mag, n_components=rank, beta_loss="kullback-leibler", solver="mu",
+                                           max_iter=iters, random_state=0)
+    left = np.maximum(mag - W @ H, 0.0)[band]
+    return 10.0 * np.log10(((left ** 2).sum(axis=0) + 1e-20) / ((mag[band] ** 2).sum(axis=0) + 1e-20))
+
+
 def onset_flux(R: np.ndarray, sr: int) -> np.ndarray:
     """Spectral flux of the residual (log magnitude, positive changes, 40 Hz to 14 kHz)."""
     L = np.log1p(1e3 * R)

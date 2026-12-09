@@ -43,6 +43,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import numpy as np  # noqa: E402
 
 from hearlib import audio_io as aio  # noqa: E402
+from hearlib import effects as EF  # noqa: E402
 from hearlib import events as E  # noqa: E402
 from hearlib import loudness as LD  # noqa: E402
 from hearlib import plots as P  # noqa: E402
@@ -131,6 +132,9 @@ def main():
     ap.add_argument("--gap-min-share-db", type=float, default=-25.0,
                     help="between words: keep sounds at least this share of the mix")
     ap.add_argument("--max-events", type=int, default=120)
+    ap.add_argument("--nmf-gate-db", type=float, default=S.NMF_GATE_DB,
+                    help="without a bed, drop effect-track events whose non-voice energy an NMF of the stem "
+                         "explains to within this many dB (-100 turns the gate off)")
     ap.add_argument("--no-self-bed", action="store_true",
                     help="without a bed, skip the search for the loop's own repeats (REPET-SIM only)")
     ap.add_argument("--no-asr", action="store_true")
@@ -202,29 +206,14 @@ def main():
     jdump(out / "voice.json", {"pace": pace, "pitch": pitch, "word_levels": wl})
 
     # ---------------- music model and sfx residual
-    bed_info = {}
+    bed = aio.load(a.music_bed, sr) if a.music_bed else None
+    res, bed_info = EF.music_residual(nonvoice, sr, bed, self_bed=not a.no_self_bed, log=log)
     if a.music_bed:
-        log("sfx: fitting the music bed")
-        bed = aio.load(a.music_bed, sr)
-        fitted, aligned, diag, glag = S.fit_bed(nonvoice, bed, sr, log=log)
-        corr = np.array([d["corr"] for d in diag])
-        bed_info = {"bed": str(a.music_bed), "global_lag_samples": glag, "windows": diag,
-                    "median_abs_corr": round(float(np.median(np.abs(corr))), 3),
-                    "share_windows_negative_polarity": round(float(np.mean(corr < 0)), 3)}
+        bed_info = {"bed": str(a.music_bed), **bed_info}
         jdump(out / "bed_fit.json", bed_info)
-        aio.save(out / "stems" / "bed_fitted.wav", fitted, sr)
-        res = S.residual(nonvoice, sr, fitted, aligned)
-    elif a.no_self_bed:
-        log("sfx: no bed, modelling the music by repetition (REPET-SIM)")
-        res = S.residual(nonvoice, sr, None)
-    else:
-        log("sfx: no bed, looking for the loop's own repeats (self-bed)")
-        copies, cdiag = S.self_copies(nonvoice, sr, log=log)
-        good = float(np.mean([d["copies"] >= 2 for d in cdiag])) if cdiag else 0.0
-        bed_info = {"self_bed_windows": cdiag, "self_bed_share_2plus_copies": round(good, 3)}
+        aio.save(out / "stems" / "bed_fitted.wav", res["bed_fitted"], sr)
+    elif bed_info:
         jdump(out / "self_bed.json", bed_info)
-        res = S.residual(nonvoice, sr, None, copy_beds=copies, copy_diag=cdiag) if good >= 0.2 else \
-            S.residual(nonvoice, sr, None)
     aio.save(out / "sfx.wav", res["sfx"], sr)
 
     # ---------------- loudness
@@ -242,45 +231,15 @@ def main():
 
     # ---------------- events
     log("detecting events")
-    det = S.detect(aio.mono(res["sfx"]), res["R"], sr, hi_db=a.hi_db, lo_db=a.lo_db)
     cuts, cut_src = load_cuts(a.cuts, src, facts["has_video"])
-    evs = E.build(det, res["sfx"], res["R"], res["music_mono"], mix, voice, sr, words, cuts, "residual")
-    tracks = {"residual": res["sfx"]}
-    n_raw = len(evs)
-    evs = [e for e in evs if e["share_of_mix_db"] >= a.min_share_db]
-    n_gap = 0
-    if words:  # effects a separator filed under voice: look between the words of (voice + residual)
-        gm = E.gap_mask(words, n, sr)
-        gap_audio = (voice + res["sfx"]) * gm[:, None]
-        aio.save(out / "stems" / "word_gaps.wav", gap_audio, sr)
-        gdet = E.detect_gaps(gap_audio, mix, sr, a.gap_min_share_db)
-        gevs = E.build(gdet, gap_audio, gdet["R"], res["music_mono"], mix, voice, sr, words, cuts, "word gaps")
-        n_gap = len(gevs)
-        for g in gevs:
-            dup = [e for e in evs if e["start"] - 0.1 <= g["onset"] <= e["end"] + 0.1]
-            if dup:
-                dup[0]["also_in_word_gaps"] = True
-            else:
-                evs.append(g)
-        tracks["word gaps"] = gap_audio
-    tdet = E.detect_tones(voice, sr)
-    if tdet["spans"]:
-        tevs = E.build(tdet, tdet["track"], tdet["R"], res["music_mono"], mix, voice, sr, words, cuts,
-                       "voice-stem tones")
-        for g in tevs:
-            dup = [e for e in evs if e["start"] - 0.1 <= g["onset"] <= e["end"] + 0.1]
-            if dup:
-                dup[0]["tone_hz_start_end"] = g.get("tone_hz_start_end")
-                dup[0]["also_a_voice_stem_tone"] = True
-            else:
-                evs.append(g)
-        tracks["voice-stem tones"] = tdet["track"]
-        aio.save(out / "stems" / "voice_tones.wav", tdet["track"], sr)
-    log(f"  voice-stem tones: {len(tdet['spans'])} spans")
-    evs = sorted(sorted(evs, key=lambda e: -e["share_of_mix_db"])[: a.max_events], key=lambda e: e["onset"])
-    for i, e in enumerate(evs, start=1):
-        e["id"] = i
-    log(f"  residual: {n_raw} spans; word gaps: {n_gap} spans; {len(evs)} events kept")
+    evs, tracks, counts = EF.find_events(res, mix, voice, sr, words, cuts, hi_db=a.hi_db, lo_db=a.lo_db,
+                                         min_share_db=a.min_share_db, gap_min_share_db=a.gap_min_share_db,
+                                         max_events=a.max_events, nmf_gate_db=a.nmf_gate_db, log=log)
+    n_raw = counts["residual_spans"]
+    if "word gaps" in tracks:
+        aio.save(out / "stems" / "word_gaps.wav", tracks["word gaps"], sr)
+    if "voice-stem tones" in tracks:
+        aio.save(out / "stems" / "voice_tones.wav", tracks["voice-stem tones"], sr)
     tags_meta = {}
     tracks["_bed_windows"] = bed_info.get("windows") or bed_info.get("self_bed_windows")
     if evs and not a.no_tags:
@@ -292,6 +251,7 @@ def main():
     jdump(out / "cues.json", {"source": str(src), "duration_s": round(dur, 3), "method": res["method"],
                               "stems": stem_info, "cuts_from": cut_src, "cuts": cuts,
                               "params": {"hi_db": a.hi_db, "lo_db": a.lo_db, "min_share_db": a.min_share_db,
+                                         "nmf_gate_db": None if a.music_bed else a.nmf_gate_db,
                                          "band_hz": S.BAND_HZ, "n_fft": S.N_FFT, "hop": S.HOP},
                               "bed_fit": {k: v for k, v in bed_info.items() if k != "windows"},
                               "tags": tags_meta, "events": evs})
@@ -332,7 +292,10 @@ def main():
          "at least 1 s away; through-composed music leaks into it as false events."),
         f"Events: residual level {a.hi_db} dB above its rolling 6 s floor (20th percentile), extended while "
         f"{a.lo_db} dB above, gaps under 80 ms merged; {n_raw} spans found, {len(evs)} kept at a share of "
-        f"the mix of {a.min_share_db} dB or more.",
+        f"the mix of {a.min_share_db} dB or more."
+        + ("" if a.music_bed else
+           f" Without a bed, {counts['nmf_gated']} of them were dropped because an NMF of the non-voice stem "
+           f"(40 parts) explains them: less than {a.nmf_gate_db} dB of their energy was left over."),
         f"Cuts: {cut_src} ({len(cuts)} cuts).",
         "Word gaps: (voice stem + residual) between words (0.2 s clear before a Whisper word, 0.1 s after), kept when at least "
         f"{a.gap_min_share_db} dB of the mix. This catches effects a separator filed under voice, but only "

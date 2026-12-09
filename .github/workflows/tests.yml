@@ -15,8 +15,9 @@ jobs:
       - name: Install ffmpeg
         run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - name: Install test dependencies
-        run: pip install pytest numpy==2.5.5 soundfile==0.14.0
+        run: pip install pytest numpy==2.5.5 soundfile==0.14.0 scipy==1.18.1 librosa==1.0.1
       # Tests that run scripts/hear are skipped here (it needs macOS on Apple Silicon for MLX), and so is
-      # the model smoke test. What runs: loudness and silence maths against ffmpeg, and the SKILL.md rules.
+      # the model smoke test. What runs: loudness and silence maths against ffmpeg, the SKILL.md rules,
+      # and the effect benchmark on its synthetic mixes (no models, about 30 s).
       - name: Run tests
         run: python -m pytest tests -m "not models" -v

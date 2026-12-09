@@ -38,20 +38,22 @@ def _t(d):
     return np.arange(int(d * SR)) / SR
 
 
-def _bandnoise(d, lo, hi):
-    x = RNG.standard_normal(int(d * SR))
+def _bandnoise(d, lo, hi, rng=None):
+    x = (rng or RNG).standard_normal(int(d * SR))
     X = np.fft.rfft(x)
     f = np.fft.rfftfreq(len(x), 1 / SR)
     X[(f < lo) | (f > hi)] = 0
     return np.fft.irfft(X, n=len(x))
 
 
-def make(kind: str) -> np.ndarray:
+def make(kind: str, rng: np.random.Generator | None = None) -> np.ndarray:
+    """One test effect, peak-normalised. `rng` (default: this module's seeded generator) sets the noise."""
+    rng = rng or RNG
     if kind == "pop":
         t = _t(0.04)
         ph = 2 * np.pi * np.cumsum(np.linspace(900, 300, len(t))) / SR
         x = np.sin(ph) * np.exp(-t / 0.008)
-        x[: int(0.002 * SR)] += RNG.standard_normal(int(0.002 * SR)) * 0.5
+        x[: int(0.002 * SR)] += rng.standard_normal(int(0.002 * SR)) * 0.5
     elif kind == "whoosh":
         d = 0.6
         t = _t(d)
@@ -59,11 +61,11 @@ def make(kind: str) -> np.ndarray:
         blk = int(0.02 * SR)
         for i in range(0, len(t) - blk, blk // 2):  # moving band, overlap-added
             c = 400 * (5000 / 400) ** (i / len(t))
-            x[i:i + blk] += _bandnoise(0.02, c * 0.6, c * 1.6)[:blk] * np.hanning(blk)
+            x[i:i + blk] += _bandnoise(0.02, c * 0.6, c * 1.6, rng)[:blk] * np.hanning(blk)
         x *= np.sin(np.pi * t / d) ** 2
     elif kind == "thud":
         t = _t(0.3)
-        x = np.sin(2 * np.pi * 65 * t) * np.exp(-t / 0.08) + _bandnoise(0.3, 30, 400) * np.exp(-t / 0.02) * 0.6
+        x = np.sin(2 * np.pi * 65 * t) * np.exp(-t / 0.08) + _bandnoise(0.3, 30, 400, rng) * np.exp(-t / 0.02) * 0.6
     elif kind == "glide":
         d = 0.35
         t = _t(d)
@@ -77,20 +79,20 @@ def make(kind: str) -> np.ndarray:
         x = np.zeros(int(1.6 * SR))
         for k in range(4):
             a = int(k * 0.5 * SR)
-            c = _bandnoise(0.008, 2000, 5000) * np.exp(-_t(0.008) / 0.002)
+            c = _bandnoise(0.008, 2000, 5000, rng) * np.exp(-_t(0.008) / 0.002)
             x[a:a + len(c)] += c
     elif kind == "sparkle":
         x = np.zeros(int(0.8 * SR))
         for _ in range(25):
-            a = int(RNG.uniform(0, 0.75) * SR)
+            a = int(rng.uniform(0, 0.75) * SR)
             t = _t(0.03)
-            b = np.sin(2 * np.pi * RNG.uniform(4000, 9000) * t) * np.exp(-t / 0.01)
-            x[a:a + len(b)] += b * RNG.uniform(0.3, 1)
+            b = np.sin(2 * np.pi * rng.uniform(4000, 9000) * t) * np.exp(-t / 0.01)
+            x[a:a + len(b)] += b * rng.uniform(0.3, 1)
     elif kind == "riser":
         d = 1.5
         t = _t(d)
         x = (np.sin(2 * np.pi * np.cumsum(np.linspace(200, 1800, len(t))) / SR) * 0.6
-             + _bandnoise(d, 300, 6000) * 0.4) * (t / d) ** 2
+             + _bandnoise(d, 300, 6000, rng) * 0.4) * (t / d) ** 2
     else:
         raise ValueError(kind)
     return (x / (np.max(np.abs(x)) + 1e-12)).astype(np.float32)
